@@ -7,6 +7,7 @@ module OctridevAnthropic
   module BetaManagedAgentsArchiveMemoryStoreResponse
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaManagedAgentsMemoryStore }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

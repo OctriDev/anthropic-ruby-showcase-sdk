@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaAnalyticsCostBucketedResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       data_refreshed_at: 'data_refreshed_at',
@@ -73,7 +74,7 @@ module OctridevAnthropic
   module BetaAnalyticsCostBucketedResultSpeedPreset
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end
@@ -263,7 +264,7 @@ module OctridevAnthropic
   module BetaCostReportGroupBy
     DESCRIPTION = 'description'
     WORKSPACE_ID = 'workspace_id'
-    VALUES = ['description', 'workspace_id'].freeze
+    VALUES = %w[description workspace_id].freeze
     def self.from_value(value)
       value
     end
@@ -361,7 +362,7 @@ module OctridevAnthropic
   module BetaCostReportServiceTier
     BATCH = 'batch'
     STANDARD = 'standard'
-    VALUES = ['batch', 'standard'].freeze
+    VALUES = %w[batch standard].freeze
     def self.from_value(value)
       value
     end
@@ -425,7 +426,7 @@ module OctridevAnthropic
     SESSION_USAGE = 'session_usage'
     TOKENS = 'tokens'
     WEB_SEARCH = 'web_search'
-    VALUES = ['code_execution', 'session_usage', 'tokens', 'web_search'].freeze
+    VALUES = %w[code_execution session_usage tokens web_search].freeze
     def self.from_value(value)
       value
     end
@@ -433,6 +434,7 @@ module OctridevAnthropic
 
   class BetaGetCostReportResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',
@@ -484,7 +486,7 @@ module OctridevAnthropic
     V_1_D = '1d'
     V_1_H = '1h'
     V_1_M = '1m'
-    VALUES = ['1d', '1h', '1m'].freeze
+    VALUES = %w[1d 1h 1m].freeze
     def self.from_value(value)
       value
     end
@@ -500,9 +502,9 @@ module OctridevAnthropic
     SLACK_CHANNEL_ID = 'slack_channel_id'
     SPEED = 'speed'
     TOKEN_TYPE = 'token_type'
-    VALUES = [
-      'context_window', 'cost_type', 'inference_geo', 'model', 'product', 'rbac_group_id',
-      'slack_channel_id', 'speed', 'token_type'
+    VALUES = %w[
+      context_window cost_type inference_geo model product rbac_group_id
+      slack_channel_id speed token_type
     ].freeze
     def self.from_value(value)
       value
@@ -512,7 +514,7 @@ module OctridevAnthropic
   module RetrieveBetaOrganizationsAnalyticsCostReportSpeeds
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end

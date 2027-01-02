@@ -10,7 +10,7 @@ module OctridevAnthropic
         V_1_D = '1d'
         V_1_H = '1h'
         V_1_M = '1m'
-        VALUES = ['1d', '1h', '1m'].freeze
+        VALUES = %w[1d 1h 1m].freeze
         def self.from_value(value)
           value
         end
@@ -292,10 +292,13 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             break unless page.has_more
+
             next_cursor = SdkClient.page_value(page, :next_page)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -348,10 +351,12 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :next_page)
             has_more = page.has_more && !next_cursor.nil?
             y << RetrieveBetaOrganizationsAnalyticsUserUsageReportPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

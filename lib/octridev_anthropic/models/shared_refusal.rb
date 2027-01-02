@@ -10,7 +10,7 @@ module OctridevAnthropic
     FRONTIER_LLM = 'frontier_llm'
     REASONING_EXTRACTION = 'reasoning_extraction'
     GENERAL_HARMS = 'general_harms'
-    VALUES = ['cyber', 'bio', 'frontier_llm', 'reasoning_extraction', 'general_harms'].freeze
+    VALUES = %w[cyber bio frontier_llm reasoning_extraction general_harms].freeze
     def self.from_value(value)
       value
     end

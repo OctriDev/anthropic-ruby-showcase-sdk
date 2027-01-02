@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaWebSearchTool20260318
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -113,7 +114,7 @@ module OctridevAnthropic
   module BetaWebSearchTool20260318ResponseInclusion
     FULL = 'full'
     EXCLUDED = 'excluded'
-    VALUES = ['full', 'excluded'].freeze
+    VALUES = %w[full excluded].freeze
     def self.from_value(value)
       value
     end
@@ -140,9 +141,9 @@ module OctridevAnthropic
     TOO_MANY_REQUESTS = 'too_many_requests'
     QUERY_TOO_LONG = 'query_too_long'
     REQUEST_TOO_LARGE = 'request_too_large'
-    VALUES = [
-      'invalid_tool_input', 'unavailable', 'max_uses_exceeded', 'too_many_requests', 'query_too_long',
-      'request_too_large'
+    VALUES = %w[
+      invalid_tool_input unavailable max_uses_exceeded too_many_requests query_too_long
+      request_too_large
     ].freeze
     def self.from_value(value)
       value

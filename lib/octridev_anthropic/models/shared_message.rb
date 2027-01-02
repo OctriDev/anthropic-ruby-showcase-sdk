@@ -229,7 +229,7 @@ module OctridevAnthropic
     IN_PROGRESS = 'in_progress'
     CANCELING = 'canceling'
     ENDED = 'ended'
-    VALUES = ['in_progress', 'canceling', 'ended'].freeze
+    VALUES = %w[in_progress canceling ended].freeze
     def self.from_value(value)
       value
     end

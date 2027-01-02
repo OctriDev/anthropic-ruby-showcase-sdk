@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Response when listing work items with cursor-based pagination.
   class BetaSelfHostedWorkListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

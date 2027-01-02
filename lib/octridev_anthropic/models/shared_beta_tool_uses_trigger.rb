@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaToolUsesTrigger
     include BetaClearToolUses20250919Trigger
+
     FIELDS = {
       type: 'type',
       value: 'value'

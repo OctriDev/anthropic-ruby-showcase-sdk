@@ -12,6 +12,7 @@ module OctridevAnthropic
   # returns 200 instead of 409.
   class BetaManagedAgentsContentSha256Precondition
     include BetaManagedAgentsPrecondition
+
     FIELDS = {
       type: 'type',
       content_sha256: 'content_sha256'
@@ -114,6 +115,7 @@ module OctridevAnthropic
   module BetaManagedAgentsPrecondition
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'content_sha256' => BetaManagedAgentsContentSha256Precondition }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

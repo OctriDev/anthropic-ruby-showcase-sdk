@@ -9,8 +9,7 @@ module OctridevAnthropic
       ca_certificate_pem: 'ca_certificate_pem'
     }.freeze
     REQUIRED_FIELDS = %i[ca_certificate_pem].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] PEM-encoded X.509 CA certificate. Must contain exactly one
@@ -40,8 +39,7 @@ module OctridevAnthropic
       ca_certificate_pem: 'ca_certificate_pem'
     }.freeze
     REQUIRED_FIELDS = %i[ca_certificate_pem].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] PEM-encoded X.509 CA certificate. Must contain exactly one
@@ -69,6 +67,7 @@ module OctridevAnthropic
   # The tunnel's certificates.
   class BetaListTunnelCertificatesResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -113,6 +112,7 @@ module OctridevAnthropic
 
   class BetaTunnelCertificateListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

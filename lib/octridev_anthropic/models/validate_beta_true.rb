@@ -53,7 +53,7 @@ module OctridevAnthropic
   module BetaValidateExternalKeyResponseStatus
     FAILURE = 'failure'
     SUCCESS = 'success'
-    VALUES = ['failure', 'success'].freeze
+    VALUES = %w[failure success].freeze
     def self.from_value(value)
       value
     end

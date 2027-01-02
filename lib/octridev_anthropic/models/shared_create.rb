@@ -167,38 +167,36 @@ module OctridevAnthropic
   module CreateMessageParamsServiceTier
     AUTO = 'auto'
     STANDARD_ONLY = 'standard_only'
-    VALUES = ['auto', 'standard_only'].freeze
+    VALUES = %w[auto standard_only].freeze
     def self.from_value(value)
       value
     end
   end
 
   module CreateMessageParamsToolsItem
-    VARIANTS = (
-      [
-        -> { Tool },
-        -> { BashTool20250124 },
-        -> { CodeExecutionTool20250522 },
-        -> { CodeExecutionTool20250825 },
-        -> { CodeExecutionTool20260120 },
-        -> { CodeExecutionTool20260521 },
-        -> { BrowserToolset20260801 },
-        -> { MemoryTool20250818 },
-        -> { ComputerToolset20260801 },
-        -> { TextEditor20250124 },
-        -> { TextEditor20250429 },
-        -> { TextEditor20250728 },
-        -> { WebSearchTool20250305 },
-        -> { WebFetchTool20250910 },
-        -> { WebSearchTool20260209 },
-        -> { WebFetchTool20260209 },
-        -> { WebFetchTool20260309 },
-        -> { WebSearchTool20260318 },
-        -> { WebFetchTool20260318 },
-        -> { ToolSearchToolBM2520251119 },
-        -> { ToolSearchToolRegex20251119 }
-      ]
-    ).freeze
+    VARIANTS = [
+      -> { Tool },
+      -> { BashTool20250124 },
+      -> { CodeExecutionTool20250522 },
+      -> { CodeExecutionTool20250825 },
+      -> { CodeExecutionTool20260120 },
+      -> { CodeExecutionTool20260521 },
+      -> { BrowserToolset20260801 },
+      -> { MemoryTool20250818 },
+      -> { ComputerToolset20260801 },
+      -> { TextEditor20250124 },
+      -> { TextEditor20250429 },
+      -> { TextEditor20250728 },
+      -> { WebSearchTool20250305 },
+      -> { WebFetchTool20250910 },
+      -> { WebSearchTool20260209 },
+      -> { WebFetchTool20260209 },
+      -> { WebFetchTool20260309 },
+      -> { WebSearchTool20260318 },
+      -> { WebFetchTool20260318 },
+      -> { ToolSearchToolBM2520251119 },
+      -> { ToolSearchToolRegex20251119 }
+    ].freeze
 
     def self.from_hash(hash)
       SdkModel.closest(VARIANTS.map(&:call), hash)

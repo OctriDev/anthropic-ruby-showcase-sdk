@@ -81,7 +81,7 @@ module OctridevAnthropic
   module BetaEnvironmentScope
     ORGANIZATION = 'organization'
     ACCOUNT = 'account'
-    VALUES = ['organization', 'account'].freeze
+    VALUES = %w[organization account].freeze
     def self.from_value(value)
       value
     end
@@ -100,6 +100,7 @@ module OctridevAnthropic
   module BetaEnvironmentConfig
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'cloud' => BetaCloudConfig, 'self_hosted' => BetaSelfHostedConfig }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

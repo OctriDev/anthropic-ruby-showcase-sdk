@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Configuration for self-hosted environments.
   class BetaSelfHostedConfig
     include BetaEnvironmentConfig
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -53,6 +54,7 @@ module OctridevAnthropic
   class BetaSelfHostedConfigParams
     include BetaPublicEnvironmentCreateRequestConfig
     include BetaPublicEnvironmentUpdateRequestConfig
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -194,7 +196,7 @@ module OctridevAnthropic
     ACTIVE = 'active'
     STOPPING = 'stopping'
     STOPPED = 'stopped'
-    VALUES = ['queued', 'starting', 'active', 'stopping', 'stopped'].freeze
+    VALUES = %w[queued starting active stopping stopped].freeze
     def self.from_value(value)
       value
     end

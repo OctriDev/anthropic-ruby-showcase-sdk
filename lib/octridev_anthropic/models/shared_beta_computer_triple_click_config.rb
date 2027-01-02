@@ -11,8 +11,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -49,8 +48,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -83,6 +81,7 @@ module OctridevAnthropic
   class BetaComputerUseTool20241022
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -182,6 +181,7 @@ module OctridevAnthropic
   class BetaComputerUseTool20250124
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -281,6 +281,7 @@ module OctridevAnthropic
   class BetaComputerUseTool20251124
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -388,8 +389,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -426,8 +426,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same

@@ -9,8 +9,7 @@ module OctridevAnthropic
       workspace_id: 'workspace_id'
     }.freeze
     REQUIRED_FIELDS = %i[workspace_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Tagged ID of the workspace to enable this rule for.
@@ -165,6 +164,7 @@ module OctridevAnthropic
 
   class BetaFederationRuleWorkspaceListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -207,6 +207,7 @@ module OctridevAnthropic
 
   class BetaListResponseWorkspace
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

@@ -73,6 +73,7 @@ module OctridevAnthropic
   class BetaUserActorSchema
     include BetaApproveSpendLimitIncreaseRequestResponseResolvedBy
     include BetaSpendLimitIncreaseRequestSchemaResolvedBy
+
     FIELDS = {
       deleted: 'deleted',
       email_address: 'email_address',
@@ -282,7 +283,7 @@ module OctridevAnthropic
   module BetaUserProfileAccessType
     APPLICATION = 'application'
     PASSTHROUGH = 'passthrough'
-    VALUES = ['application', 'passthrough'].freeze
+    VALUES = %w[application passthrough].freeze
     def self.from_value(value)
       value
     end
@@ -325,7 +326,7 @@ module OctridevAnthropic
     ACTIVE = 'active'
     PENDING = 'pending'
     REJECTED = 'rejected'
-    VALUES = ['active', 'pending', 'rejected'].freeze
+    VALUES = %w[active pending rejected].freeze
     def self.from_value(value)
       value
     end
@@ -335,6 +336,7 @@ module OctridevAnthropic
   class BetaUserScope
     include BetaSpendLimitScope
     include BetaSpendSummarySource
+
     FIELDS = {
       type: 'type',
       user_id: 'user_id'

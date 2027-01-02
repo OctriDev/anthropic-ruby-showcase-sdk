@@ -10,8 +10,7 @@ module OctridevAnthropic
       display_name: 'display_name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[display_name].freeze
 
     # @return [String] Optional human-readable name for the tunnel (1-255
@@ -40,6 +39,7 @@ module OctridevAnthropic
   # A paginated list of tunnels.
   class BetaListTunnelsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -84,6 +84,7 @@ module OctridevAnthropic
 
   class BetaTunnelListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

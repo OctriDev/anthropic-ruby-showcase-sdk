@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Limited network access.
   class BetaLimitedNetwork
     include BetaCloudConfigNetworking
+
     FIELDS = {
       allow_mcp_servers: 'allow_mcp_servers',
       allow_package_managers: 'allow_package_managers',
@@ -64,6 +65,7 @@ module OctridevAnthropic
   # fields preserve the existing value.
   class BetaLimitedNetworkParams
     include BetaCloudConfigParamsNetworking
+
     FIELDS = {
       allow_mcp_servers: 'allow_mcp_servers',
       allow_package_managers: 'allow_package_managers',

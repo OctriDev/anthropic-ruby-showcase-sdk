@@ -10,6 +10,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -90,6 +91,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -170,6 +172,7 @@ module OctridevAnthropic
     include BetaManagedAgentsDeploymentInitialEventParams
     include BetaManagedAgentsEventParams
     include BetaManagedAgentsSessionInitialEventParams
+
     FIELDS = {
       type: 'type',
       description: 'description',
@@ -237,6 +240,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -364,6 +368,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -431,6 +436,7 @@ module OctridevAnthropic
     include BetaManagedAgentsDeploymentInitialEventParams
     include BetaManagedAgentsEventParams
     include BetaManagedAgentsSessionInitialEventParams
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -489,6 +495,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -567,7 +574,7 @@ module OctridevAnthropic
   module BetaManagedAgentsUserToolConfirmationResult
     ALLOW = 'allow'
     DENY = 'deny'
-    VALUES = ['allow', 'deny'].freeze
+    VALUES = %w[allow deny].freeze
     def self.from_value(value)
       value
     end
@@ -581,6 +588,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',

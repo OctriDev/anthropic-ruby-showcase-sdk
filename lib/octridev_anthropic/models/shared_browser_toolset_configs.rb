@@ -146,11 +146,37 @@ module OctridevAnthropic
       switch_tab triple_click type wait zoom
     ].freeze
 
-    attr_reader :close_tab, :double_click, :file_upload, :find, :form_input, :get_page_text, :hold_key,
-                :hover, :javascript_exec, :key, :left_click, :left_click_drag, :left_mouse_down,
-                :left_mouse_up, :list_tabs, :middle_click, :mouse_move, :navigate, :new_tab,
-                :read_console, :read_network, :read_page, :right_click, :screenshot, :scroll,
-                :scroll_to, :switch_tab, :triple_click, :type, :wait, :zoom
+    attr_reader :close_tab,
+                :double_click,
+                :file_upload,
+                :find,
+                :form_input,
+                :get_page_text,
+                :hold_key,
+                :hover,
+                :javascript_exec,
+                :key,
+                :left_click,
+                :left_click_drag,
+                :left_mouse_down,
+                :left_mouse_up,
+                :list_tabs,
+                :middle_click,
+                :mouse_move,
+                :navigate,
+                :new_tab,
+                :read_console,
+                :read_network,
+                :read_page,
+                :right_click,
+                :screenshot,
+                :scroll,
+                :scroll_to,
+                :switch_tab,
+                :triple_click,
+                :type,
+                :wait,
+                :zoom
 
     # @param clear [Array<Symbol>] The fields to send as null. Any other nil is left out.
     def initialize(clear: [], **attributes)
@@ -178,8 +204,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -216,8 +241,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -254,8 +278,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -292,8 +315,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same

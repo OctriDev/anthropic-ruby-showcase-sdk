@@ -11,8 +11,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -49,8 +48,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -87,8 +85,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -125,8 +122,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -163,8 +159,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -201,8 +196,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -239,8 +233,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -277,8 +270,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -315,8 +307,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -353,8 +344,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -391,8 +381,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -429,8 +418,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -467,8 +455,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -508,6 +495,7 @@ module OctridevAnthropic
   class BetaComputerToolset20260801
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       cache_control: 'cache_control',
       configs: 'configs',
@@ -653,9 +641,23 @@ module OctridevAnthropic
       left_mouse_up middle_click mouse_move right_click screenshot scroll triple_click type wait zoom
     ].freeze
 
-    attr_reader :cursor_position, :double_click, :hold_key, :key, :left_click, :left_click_drag,
-                :left_mouse_down, :left_mouse_up, :middle_click, :mouse_move, :right_click,
-                :screenshot, :scroll, :triple_click, :type, :wait, :zoom
+    attr_reader :cursor_position,
+                :double_click,
+                :hold_key,
+                :key,
+                :left_click,
+                :left_click_drag,
+                :left_mouse_down,
+                :left_mouse_up,
+                :middle_click,
+                :mouse_move,
+                :right_click,
+                :screenshot,
+                :scroll,
+                :triple_click,
+                :type,
+                :wait,
+                :zoom
 
     # @param clear [Array<Symbol>] The fields to send as null. Any other nil is left out.
     def initialize(clear: [], **attributes)

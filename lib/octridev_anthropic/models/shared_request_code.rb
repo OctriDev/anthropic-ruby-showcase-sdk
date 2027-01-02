@@ -53,6 +53,7 @@ module OctridevAnthropic
 
   class RequestCodeExecutionResultBlock
     include RequestCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       return_code: 'return_code',
@@ -107,6 +108,7 @@ module OctridevAnthropic
 
   class RequestCodeExecutionToolResultBlock
     include InputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -174,6 +176,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -189,6 +192,7 @@ module OctridevAnthropic
 
   class RequestCodeExecutionToolResultError
     include RequestCodeExecutionToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       type: 'type'

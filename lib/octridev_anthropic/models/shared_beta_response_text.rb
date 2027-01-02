@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaResponseTextBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       citations: 'citations',
       text: 'text',
@@ -70,6 +71,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -85,6 +87,7 @@ module OctridevAnthropic
 
   class BetaResponseTextEditorCodeExecutionCreateResultBlock
     include BetaResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       is_file_update: 'is_file_update',
       type: 'type'
@@ -133,6 +136,7 @@ module OctridevAnthropic
 
   class BetaResponseTextEditorCodeExecutionStrReplaceResultBlock
     include BetaResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       lines: 'lines',
       new_lines: 'new_lines',
@@ -186,6 +190,7 @@ module OctridevAnthropic
   class BetaResponseTextEditorCodeExecutionToolResultBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       tool_use_id: 'tool_use_id',
@@ -241,13 +246,14 @@ module OctridevAnthropic
       'text_editor_code_execution_tool_result_error' => -> { BetaResponseTextEditorCodeExecutionToolResultError },
       'text_editor_code_execution_view_result' => -> { BetaResponseTextEditorCodeExecutionViewResultBlock },
       'text_editor_code_execution_create_result' => -> { BetaResponseTextEditorCodeExecutionCreateResultBlock },
-      'text_editor_code_execution_str_replace_result' => -> {
+      'text_editor_code_execution_str_replace_result' => lambda {
         BetaResponseTextEditorCodeExecutionStrReplaceResultBlock
       }
     }.freeze
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -263,6 +269,7 @@ module OctridevAnthropic
 
   class BetaResponseTextEditorCodeExecutionToolResultError
     include BetaResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -315,6 +322,7 @@ module OctridevAnthropic
 
   class BetaResponseTextEditorCodeExecutionViewResultBlock
     include BetaResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       file_type: 'file_type',
@@ -358,7 +366,7 @@ module OctridevAnthropic
     TEXT = 'text'
     IMAGE = 'image'
     PDF = 'pdf'
-    VALUES = ['text', 'image', 'pdf'].freeze
+    VALUES = %w[text image pdf].freeze
     def self.from_value(value)
       value
     end

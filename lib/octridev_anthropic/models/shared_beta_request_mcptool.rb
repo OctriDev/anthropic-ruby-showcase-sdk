@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaRequestMCPToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -64,6 +65,7 @@ module OctridevAnthropic
 
   class BetaRequestMCPToolUseBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       id: 'id',

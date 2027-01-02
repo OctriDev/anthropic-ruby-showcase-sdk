@@ -54,6 +54,7 @@ module OctridevAnthropic
   class ResponseToolSearchToolResultBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       tool_use_id: 'tool_use_id',
@@ -112,6 +113,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -127,6 +129,7 @@ module OctridevAnthropic
 
   class ResponseToolSearchToolResultError
     include ResponseToolSearchToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -179,6 +182,7 @@ module OctridevAnthropic
 
   class ResponseToolSearchToolSearchResultBlock
     include ResponseToolSearchToolResultBlockContent
+
     FIELDS = {
       tool_references: 'tool_references',
       type: 'type'
@@ -231,6 +235,7 @@ module OctridevAnthropic
   class ResponseToolUseBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       caller: 'caller',
       id: 'id',
@@ -291,6 +296,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

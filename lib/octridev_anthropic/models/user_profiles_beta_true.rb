@@ -68,6 +68,7 @@ module OctridevAnthropic
 
   class BetaListUserProfilesResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -112,7 +113,7 @@ module OctridevAnthropic
   module BetaUserProfileListOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -121,7 +122,7 @@ module OctridevAnthropic
   module BetaUserProfileListOrderBy
     CREATED_AT = 'created_at'
     NAME = 'name'
-    VALUES = ['created_at', 'name'].freeze
+    VALUES = %w[created_at name].freeze
     def self.from_value(value)
       value
     end

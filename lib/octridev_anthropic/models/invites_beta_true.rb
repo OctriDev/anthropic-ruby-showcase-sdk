@@ -56,7 +56,7 @@ module OctridevAnthropic
     DEVELOPER = 'developer'
     MANAGED = 'managed'
     USER = 'user'
-    VALUES = ['billing', 'claude_code_user', 'developer', 'managed', 'user'].freeze
+    VALUES = %w[billing claude_code_user developer managed user].freeze
     def self.from_value(value)
       value
     end
@@ -64,6 +64,7 @@ module OctridevAnthropic
 
   class BetaListResponseInviteSchema
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',
@@ -116,7 +117,7 @@ module OctridevAnthropic
     ACCEPTED = 'accepted'
     EXPIRED = 'expired'
     PENDING = 'pending'
-    VALUES = ['accepted', 'expired', 'pending'].freeze
+    VALUES = %w[accepted expired pending].freeze
     def self.from_value(value)
       value
     end

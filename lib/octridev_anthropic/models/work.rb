@@ -10,8 +10,7 @@ module OctridevAnthropic
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = %i[metadata].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Hash] Metadata patch. Set a key to a string to upsert it, or to

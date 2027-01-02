@@ -9,8 +9,7 @@ module OctridevAnthropic
       user_id: 'user_id'
     }.freeze
     REQUIRED_FIELDS = %i[user_id].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] ID of the User.
@@ -73,6 +72,7 @@ module OctridevAnthropic
 
   class BetaListResponseWorkspaceMemberSchema
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',
@@ -181,6 +181,7 @@ module OctridevAnthropic
 
   class BetaRbacGroupMemberList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',

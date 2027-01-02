@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaWebhookMemoryStoreArchivedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -58,6 +59,7 @@ module OctridevAnthropic
 
   class BetaWebhookMemoryStoreCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -110,6 +112,7 @@ module OctridevAnthropic
 
   class BetaWebhookMemoryStoreDeletedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',

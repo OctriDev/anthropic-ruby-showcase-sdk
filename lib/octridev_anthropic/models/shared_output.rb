@@ -52,8 +52,7 @@ module OctridevAnthropic
       thinking_tokens: 'thinking_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[thinking_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of output tokens the model generated as internal

@@ -280,32 +280,35 @@ module OctridevAnthropic
         request_options: nil,
         &block
       )
-        return enum_for(
-          __method__,
-          config: config,
-          model: model,
-          messages: messages,
-          max_tokens: max_tokens,
-          anthropic_user_profile_id: anthropic_user_profile_id,
-          anthropic_workspace_id: anthropic_workspace_id,
-          cache_control: cache_control,
-          container: container,
-          inference_geo: inference_geo,
-          metadata: metadata,
-          output_config: output_config,
-          service_tier: service_tier,
-          stop_sequences: stop_sequences,
-          system: system,
-          temperature: temperature,
-          thinking: thinking,
-          tool_choice: tool_choice,
-          tools: tools,
-          top_k: top_k,
-          top_p: top_p,
-          request_options: request_options
-        ) unless block
+        unless block
+          return enum_for(
+            __method__,
+            config: config,
+            model: model,
+            messages: messages,
+            max_tokens: max_tokens,
+            anthropic_user_profile_id: anthropic_user_profile_id,
+            anthropic_workspace_id: anthropic_workspace_id,
+            cache_control: cache_control,
+            container: container,
+            inference_geo: inference_geo,
+            metadata: metadata,
+            output_config: output_config,
+            service_tier: service_tier,
+            stop_sequences: stop_sequences,
+            system: system,
+            temperature: temperature,
+            thinking: thinking,
+            tool_choice: tool_choice,
+            tools: tools,
+            top_k: top_k,
+            top_p: top_p,
+            request_options: request_options
+          )
+        end
         SdkClient.stream(
-          'POST', '/v1/messages',
+          'POST',
+          '/v1/messages',
           config: config,
           body: {
             'model' => model,
@@ -330,7 +333,7 @@ module OctridevAnthropic
           content_type: 'application/json',
           operation_id: 'create_messages_stream',
           stream_format: :sse,
-          stream_media_type: "text/event-stream",
+          stream_media_type: 'text/event-stream',
           extra_headers: SdkClient.serialize_headers({
             'anthropic-user-profile-id' => SdkClient.header_value(anthropic_user_profile_id),
             'anthropic-workspace-id' => SdkClient.header_value(anthropic_workspace_id)
@@ -357,6 +360,7 @@ module OctridevAnthropic
           error_frames: true
         ).each do |ev|
           break if ev.data == '[DONE]'
+
           decoded = JSON.parse(ev.data)
           block.call(SdkClient.decode_event(decoded, ::OctridevAnthropic::MessageStreamEvent))
         end

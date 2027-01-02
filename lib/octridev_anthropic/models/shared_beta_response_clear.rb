@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaResponseClearThinking20251015Edit
     include BetaResponseContextManagementAppliedEditsItem
+
     FIELDS = {
       cleared_input_tokens: 'cleared_input_tokens',
       cleared_thinking_turns: 'cleared_thinking_turns',
@@ -61,6 +62,7 @@ module OctridevAnthropic
 
   class BetaResponseClearToolUses20250919Edit
     include BetaResponseContextManagementAppliedEditsItem
+
     FIELDS = {
       cleared_input_tokens: 'cleared_input_tokens',
       cleared_tool_uses: 'cleared_tool_uses',

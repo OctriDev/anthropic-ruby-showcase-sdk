@@ -93,6 +93,7 @@ module OctridevAnthropic
   # Response for GET /v1/organizations/analytics/apps/chat/projects.
   class BetaAnalyticsProjectsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -135,7 +136,7 @@ module OctridevAnthropic
   module ListBetaOrganizationsAnalyticsAppsChatProjectsGroupBy
     RBAC_GROUP_ID = 'rbac_group_id'
     USER_ID = 'user_id'
-    VALUES = ['rbac_group_id', 'user_id'].freeze
+    VALUES = %w[rbac_group_id user_id].freeze
     def self.from_value(value)
       value
     end

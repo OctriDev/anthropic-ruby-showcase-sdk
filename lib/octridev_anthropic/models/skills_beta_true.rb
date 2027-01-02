@@ -22,7 +22,7 @@ module OctridevAnthropic
     ORGANIZATION = 'organization'
     PRIVATE = 'private'
     PUBLIC = 'public'
-    VALUES = ['organization', 'private', 'public'].freeze
+    VALUES = %w[organization private public].freeze
     def self.from_value(value)
       value
     end
@@ -194,8 +194,7 @@ module OctridevAnthropic
       distinct_conversation_skill_used_count: 'distinct_conversation_skill_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_conversation_skill_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_conversation_skill_used_count].freeze
 
     # @return [Integer] Number of distinct conversations in which the skill was
@@ -231,8 +230,7 @@ module OctridevAnthropic
       distinct_session_skill_used_count: 'distinct_session_skill_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_skill_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_skill_used_count].freeze
 
     # @return [Integer] Number of distinct Claude Code sessions in which the skill
@@ -268,8 +266,7 @@ module OctridevAnthropic
       distinct_session_skill_used_count: 'distinct_session_skill_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_skill_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_skill_used_count].freeze
 
     # @return [Integer] Number of distinct Cowork sessions in which the skill was
@@ -363,8 +360,7 @@ module OctridevAnthropic
       distinct_session_skill_used_count: 'distinct_session_skill_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_skill_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_skill_used_count].freeze
 
     # @return [Integer] Number of distinct Office Agent sessions in which the
@@ -397,6 +393,7 @@ module OctridevAnthropic
   # Response for GET /v1/organizations/analytics/skills.
   class BetaAnalyticsSkillsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -442,8 +439,7 @@ module OctridevAnthropic
       display_name: 'display_name'
     }.freeze
     REQUIRED_FIELDS = %i[files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[display_name].freeze
 
     # @return [Array_of_String] Files to upload for the skill. All files must be
@@ -476,6 +472,7 @@ module OctridevAnthropic
 
   class BetaListSkillsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -522,7 +519,7 @@ module OctridevAnthropic
     PRODUCT = 'product'
     RBAC_GROUP_ID = 'rbac_group_id'
     USER_ID = 'user_id'
-    VALUES = ['product', 'rbac_group_id', 'user_id'].freeze
+    VALUES = %w[product rbac_group_id user_id].freeze
     def self.from_value(value)
       value
     end

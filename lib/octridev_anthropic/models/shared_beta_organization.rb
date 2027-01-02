@@ -14,9 +14,9 @@ module OctridevAnthropic
     OWNER = 'owner'
     PRIMARY_OWNER = 'primary_owner'
     USER = 'user'
-    VALUES = [
-      'admin', 'billing', 'claude_code_user', 'developer', 'managed', 'membership_admin', 'owner',
-      'primary_owner', 'user'
+    VALUES = %w[
+      admin billing claude_code_user developer managed membership_admin owner
+      primary_owner user
     ].freeze
     def self.from_value(value)
       value
@@ -26,6 +26,7 @@ module OctridevAnthropic
   class BetaOrganizationScope
     include BetaSpendLimitScope
     include BetaSpendSummarySource
+
     FIELDS = {
       type: 'type'
     }.freeze

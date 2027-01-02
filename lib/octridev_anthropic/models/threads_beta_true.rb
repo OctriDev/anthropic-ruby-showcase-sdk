@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Paginated list of threads within a `session`.
   class BetaManagedAgentsListSessionThreads
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

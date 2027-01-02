@@ -9,8 +9,8 @@ module OctridevAnthropic
     CODE_EXECUTION_20250825 = 'code_execution_20250825'
     CODE_EXECUTION_20260120 = 'code_execution_20260120'
     CODE_EXECUTION_20260521 = 'code_execution_20260521'
-    VALUES = [
-      'direct', 'code_execution_20250825', 'code_execution_20260120', 'code_execution_20260521'
+    VALUES = %w[
+      direct code_execution_20250825 code_execution_20260120 code_execution_20260521
     ].freeze
     def self.from_value(value)
       value
@@ -20,7 +20,7 @@ module OctridevAnthropic
   module BetaAllowedInferenceGeo
     GLOBAL = 'global'
     US = 'us'
-    VALUES = ['global', 'us'].freeze
+    VALUES = %w[global us].freeze
     def self.from_value(value)
       value
     end

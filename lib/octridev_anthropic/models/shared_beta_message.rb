@@ -263,7 +263,7 @@ module OctridevAnthropic
     IN_PROGRESS = 'in_progress'
     CANCELING = 'canceling'
     ENDED = 'ended'
-    VALUES = ['in_progress', 'canceling', 'ended'].freeze
+    VALUES = %w[in_progress canceling ended].freeze
     def self.from_value(value)
       value
     end
@@ -282,6 +282,7 @@ module OctridevAnthropic
   # Token usage for a sampling iteration.
   class BetaMessageIterationUsage
     include BetaUsageIterationsItem
+
     FIELDS = {
       cache_creation: 'cache_creation',
       cache_creation_input_tokens: 'cache_creation_input_tokens',

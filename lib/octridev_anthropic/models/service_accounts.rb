@@ -7,7 +7,7 @@ module OctridevAnthropic
   module BetaServiceAccountUpdateParamsOrganizationRolePreset
     ADMIN = 'admin'
     DEVELOPER = 'developer'
-    VALUES = ['admin', 'developer'].freeze
+    VALUES = %w[admin developer].freeze
     def self.from_value(value)
       value
     end

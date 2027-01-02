@@ -56,6 +56,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -72,6 +73,7 @@ module OctridevAnthropic
   # Parameters for creating an environment variable credential.
   class BetaManagedAgentsEnvironmentVariableCreateParams
     include BetaManagedAgentsCredentialCreateAuth
+
     FIELDS = {
       type: 'type',
       secret_name: 'secret_name',
@@ -144,8 +146,7 @@ module OctridevAnthropic
       body: 'body'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Substitute when the placeholder appears in a request
@@ -176,6 +177,7 @@ module OctridevAnthropic
   # Response containing a paginated list of credentials.
   class BetaManagedAgentsListCredentialsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -220,6 +222,7 @@ module OctridevAnthropic
   # Parameters for creating an MCP OAuth credential.
   class BetaManagedAgentsMcpOauthCreateParams
     include BetaManagedAgentsCredentialCreateAuth
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url',
@@ -343,6 +346,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -359,6 +363,7 @@ module OctridevAnthropic
   # Parameters for creating a static bearer token credential.
   class BetaManagedAgentsStaticBearerCreateParams
     include BetaManagedAgentsCredentialCreateAuth
+
     FIELDS = {
       type: 'type',
       token: 'token',
@@ -414,6 +419,7 @@ module OctridevAnthropic
   # Token endpoint uses HTTP Basic authentication with client credentials.
   class BetaManagedAgentsTokenEndpointAuthBasicParam
     include BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -465,6 +471,7 @@ module OctridevAnthropic
   # Token endpoint requires no client authentication.
   class BetaManagedAgentsTokenEndpointAuthNoneParam
     include BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -513,6 +520,7 @@ module OctridevAnthropic
   # Token endpoint uses POST body authentication with client credentials.
   class BetaManagedAgentsTokenEndpointAuthPostParam
     include BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'

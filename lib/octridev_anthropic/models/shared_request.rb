@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class RequestCharLocationCitation
     include RequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -24,7 +25,11 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_char_index, :start_char_index,
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_char_index,
+                :start_char_index,
                 :type
 
     def initialize(**attributes)
@@ -64,8 +69,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :enabled
@@ -93,6 +97,7 @@ module OctridevAnthropic
   # directory.
   class RequestContainerUploadBlock
     include InputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       file_id: 'file_id',
@@ -149,6 +154,7 @@ module OctridevAnthropic
 
   class RequestContentBlockLocationCitation
     include RequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -223,8 +229,7 @@ module OctridevAnthropic
       succeeded: 'succeeded'
     }.freeze
     REQUIRED_FIELDS = %i[canceled errored expired processing succeeded].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of requests in the Message Batch that have been
@@ -267,6 +272,7 @@ module OctridevAnthropic
   # Code execution result with encrypted stdout for PFC + web_search results.
   class RequestEncryptedCodeExecutionResultBlock
     include RequestCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       encrypted_stdout: 'encrypted_stdout',
@@ -321,6 +327,7 @@ module OctridevAnthropic
 
   class RequestPageLocationCitation
     include RequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -339,7 +346,11 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_page_number, :start_page_number,
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_page_number,
+                :start_page_number,
                 :type
 
     def initialize(**attributes)
@@ -376,6 +387,7 @@ module OctridevAnthropic
 
   class RequestRedactedThinkingBlock
     include InputContentBlock
+
     FIELDS = {
       data: 'data',
       type: 'type'
@@ -428,6 +440,7 @@ module OctridevAnthropic
 
   class RequestThinkingBlock
     include InputContentBlock
+
     FIELDS = {
       signature: 'signature',
       thinking: 'thinking',

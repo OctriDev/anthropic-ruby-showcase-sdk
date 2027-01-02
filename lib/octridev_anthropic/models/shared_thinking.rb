@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class ThinkingConfigAdaptive
     include ThinkingConfigParam
+
     FIELDS = {
       display: 'display',
       type: 'type'
@@ -59,6 +60,7 @@ module OctridevAnthropic
 
   class ThinkingConfigDisabled
     include ThinkingConfigParam
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -102,6 +104,7 @@ module OctridevAnthropic
 
   class ThinkingConfigEnabled
     include ThinkingConfigParam
+
     FIELDS = {
       budget_tokens: 'budget_tokens',
       display: 'display',
@@ -168,6 +171,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -184,7 +188,7 @@ module OctridevAnthropic
   module ThinkingDisplayMode
     SUMMARIZED = 'summarized'
     OMITTED = 'omitted'
-    VALUES = ['summarized', 'omitted'].freeze
+    VALUES = %w[summarized omitted].freeze
     def self.from_value(value)
       value
     end

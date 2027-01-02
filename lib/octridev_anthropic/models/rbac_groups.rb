@@ -60,8 +60,7 @@ module OctridevAnthropic
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name].freeze
 
     # @return [String] Name of the RBAC Group. Not uniqueness-enforced.

@@ -62,6 +62,7 @@ module OctridevAnthropic
   # `user.custom_tool_result` event.
   class BetaManagedAgentsCustomToolParams
     include BetaManagedAgentsAgentToolParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -267,6 +268,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -289,6 +291,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -310,6 +313,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -337,7 +341,7 @@ module OctridevAnthropic
       'skill_not_found_error' => -> { BetaManagedAgentsSkillNotFoundDeploymentPausedReasonError },
       'vault_archived_error' => -> { BetaManagedAgentsVaultArchivedDeploymentPausedReasonError },
       'unknown_error' => -> { BetaManagedAgentsUnknownDeploymentPausedReasonError },
-      'self_hosted_resources_unsupported_error' => -> {
+      'self_hosted_resources_unsupported_error' => lambda {
         BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
       },
       'mcp_egress_blocked_error' => -> { BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError }
@@ -345,6 +349,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -442,7 +447,7 @@ module OctridevAnthropic
   module BetaManagedAgentsDeploymentStatus
     ACTIVE = 'active'
     PAUSED = 'paused'
-    VALUES = ['active', 'paused'].freeze
+    VALUES = %w[active paused].freeze
     def self.from_value(value)
       value
     end
@@ -453,6 +458,7 @@ module OctridevAnthropic
   # than replacing the top-level system prompt.
   class BetaManagedAgentsDeploymentSystemMessageEvent
     include BetaManagedAgentsDeploymentInitialEvent
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -508,6 +514,7 @@ module OctridevAnthropic
   # An outcome the agent should work toward. The agent begins work on receipt.
   class BetaManagedAgentsDeploymentUserDefineOutcomeEvent
     include BetaManagedAgentsDeploymentInitialEvent
+
     FIELDS = {
       type: 'type',
       description: 'description',
@@ -570,6 +577,7 @@ module OctridevAnthropic
   # A user message sent to the session.
   class BetaManagedAgentsDeploymentUserMessageEvent
     include BetaManagedAgentsDeploymentInitialEvent
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -627,6 +635,7 @@ module OctridevAnthropic
   class BetaManagedAgentsDocumentBlock
     include BetaManagedAgentsToolResultContentBlock
     include BetaManagedAgentsUserContentBlock
+
     FIELDS = {
       type: 'type',
       source: 'source',
@@ -695,6 +704,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

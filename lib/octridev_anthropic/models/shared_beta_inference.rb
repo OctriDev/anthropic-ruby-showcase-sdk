@@ -7,7 +7,7 @@ module OctridevAnthropic
   module BetaInferenceGeo
     GLOBAL = 'global'
     US = 'us'
-    VALUES = ['global', 'us'].freeze
+    VALUES = %w[global us].freeze
     def self.from_value(value)
       value
     end
@@ -17,7 +17,7 @@ module OctridevAnthropic
     GLOBAL = 'global'
     NOT_AVAILABLE = 'not_available'
     US = 'us'
-    VALUES = ['global', 'not_available', 'us'].freeze
+    VALUES = %w[global not_available us].freeze
     def self.from_value(value)
       value
     end

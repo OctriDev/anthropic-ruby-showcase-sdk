@@ -14,6 +14,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -33,6 +34,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -92,6 +94,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -151,6 +154,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -311,6 +315,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSessionThreadAgent
     include BetaManagedAgentsSessionRosterEntry
     include BetaManagedAgentsSessionThreadAgentEntry
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -389,6 +394,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -408,6 +414,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -476,8 +483,7 @@ module OctridevAnthropic
       active_seconds: 'active_seconds'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] Elapsed time since thread creation in seconds. For archived
@@ -513,7 +519,7 @@ module OctridevAnthropic
     IDLE = 'idle'
     RESCHEDULING = 'rescheduling'
     TERMINATED = 'terminated'
-    VALUES = ['running', 'idle', 'rescheduling', 'terminated'].freeze
+    VALUES = %w[running idle rescheduling terminated].freeze
     def self.from_value(value)
       value
     end
@@ -525,6 +531,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -599,6 +606,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -619,6 +627,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',

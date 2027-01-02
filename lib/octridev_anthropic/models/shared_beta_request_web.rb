@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaRequestWebFetchResultBlock
     include BetaRequestWebFetchToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       retrieved_at: 'retrieved_at',
@@ -64,6 +65,7 @@ module OctridevAnthropic
 
   class BetaRequestWebFetchToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       caller: 'caller',
@@ -135,6 +137,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -156,6 +159,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -171,6 +175,7 @@ module OctridevAnthropic
 
   class BetaRequestWebFetchToolResultError
     include BetaRequestWebFetchToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       type: 'type'
@@ -273,6 +278,7 @@ module OctridevAnthropic
 
   class BetaRequestWebSearchResultLocationCitation
     include BetaRequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       encrypted_index: 'encrypted_index',
@@ -324,6 +330,7 @@ module OctridevAnthropic
 
   class BetaRequestWebSearchToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       caller: 'caller',
@@ -395,6 +402,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

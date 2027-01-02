@@ -10,7 +10,7 @@ module OctridevAnthropic
     OWNER = 'owner'
     PRIMARY_OWNER = 'primary_owner'
     USER = 'user'
-    VALUES = ['managed', 'membership_admin', 'owner', 'primary_owner', 'user'].freeze
+    VALUES = %w[managed membership_admin owner primary_owner user].freeze
     def self.from_value(value)
       value
     end
@@ -18,6 +18,7 @@ module OctridevAnthropic
 
   class BetaCompactionContentBlockDelta
     include BetaContentBlockDeltaEventDelta
+
     FIELDS = {
       content: 'content',
       encrypted_content: 'encrypted_content',
@@ -78,9 +79,9 @@ module OctridevAnthropic
     OVERLOADED_ERROR = 'overloaded_error'
     API_ERROR = 'api_error'
     BILLING_ERROR = 'billing_error'
-    VALUES = [
-      'invalid_request_error', 'authentication_error', 'permission_error', 'not_found_error',
-      'rate_limit_error', 'timeout_error', 'overloaded_error', 'api_error', 'billing_error'
+    VALUES = %w[
+      invalid_request_error authentication_error permission_error not_found_error
+      rate_limit_error timeout_error overloaded_error api_error billing_error
     ].freeze
     def self.from_value(value)
       value
@@ -89,6 +90,7 @@ module OctridevAnthropic
 
   class BetaInputJsonContentBlockDelta
     include BetaContentBlockDeltaEventDelta
+
     FIELDS = {
       partial_json: 'partial_json',
       type: 'type'
@@ -141,7 +143,7 @@ module OctridevAnthropic
     CLAUDE_CODE_USER = 'claude_code_user'
     DEVELOPER = 'developer'
     USER = 'user'
-    VALUES = ['admin', 'billing', 'claude_code_user', 'developer', 'user'].freeze
+    VALUES = %w[admin billing claude_code_user developer user].freeze
     def self.from_value(value)
       value
     end
@@ -149,6 +151,7 @@ module OctridevAnthropic
 
   class BetaSignatureContentBlockDelta
     include BetaContentBlockDeltaEventDelta
+
     FIELDS = {
       signature: 'signature',
       type: 'type'
@@ -202,6 +205,7 @@ module OctridevAnthropic
 
   class BetaTextContentBlockDelta
     include BetaContentBlockDeltaEventDelta
+
     FIELDS = {
       text: 'text',
       type: 'type'
@@ -250,6 +254,7 @@ module OctridevAnthropic
 
   class BetaThinkingContentBlockDelta
     include BetaContentBlockDeltaEventDelta
+
     FIELDS = {
       estimated_tokens: 'estimated_tokens',
       thinking: 'thinking',

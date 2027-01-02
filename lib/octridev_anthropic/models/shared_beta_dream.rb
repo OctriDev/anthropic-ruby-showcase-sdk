@@ -68,8 +68,16 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[ended_at archived_at error instructions session_id].freeze
 
-    attr_reader :type, :id, :inputs, :outputs, :ended_at, :archived_at, :error, :instructions,
-                :session_id, :output_behavior
+    attr_reader :type,
+                :id,
+                :inputs,
+                :outputs,
+                :ended_at,
+                :archived_at,
+                :error,
+                :instructions,
+                :session_id,
+                :output_behavior
     # @return [BetaDreamStatus] Lifecycle status of a Dream.
     attr_reader :status
     # @return [BetaTimestamp] A timestamp in RFC 3339 format
@@ -114,8 +122,7 @@ module OctridevAnthropic
       message: 'message'
     }.freeze
     REQUIRED_FIELDS = %i[type message].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :type, :message
@@ -141,6 +148,7 @@ module OctridevAnthropic
   module BetaDreamInput
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaDreamMemoryStoreInput, 'sessions' => BetaDreamSessionsInput }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -160,6 +168,7 @@ module OctridevAnthropic
   # "update_existing"} the job consolidates this store in place.
   class BetaDreamMemoryStoreInput
     include BetaDreamInput
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id'
@@ -209,6 +218,7 @@ module OctridevAnthropic
   # An output memory store the dream writes consolidated memories into.
   class BetaDreamMemoryStoreOutput
     include BetaDreamOutput
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id'
@@ -296,6 +306,7 @@ module OctridevAnthropic
   module BetaDreamOutput
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaDreamMemoryStoreOutput }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -313,6 +324,7 @@ module OctridevAnthropic
   # Input session transcripts the dream reads.
   class BetaDreamSessionsInput
     include BetaDreamInput
+
     FIELDS = {
       type: 'type',
       session_ids: 'session_ids'
@@ -361,7 +373,7 @@ module OctridevAnthropic
     COMPLETED = 'completed'
     FAILED = 'failed'
     CANCELED = 'canceled'
-    VALUES = ['pending', 'running', 'completed', 'failed', 'canceled'].freeze
+    VALUES = %w[pending running completed failed canceled].freeze
     def self.from_value(value)
       value
     end
@@ -378,8 +390,7 @@ module OctridevAnthropic
     REQUIRED_FIELDS = %i[
       input_tokens output_tokens cache_read_input_tokens cache_creation_input_tokens
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Total uncached input tokens consumed across every pipeline

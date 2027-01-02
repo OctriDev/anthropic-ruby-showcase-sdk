@@ -9,8 +9,8 @@ module OctridevAnthropic
     CODE_EXECUTION_20250825 = 'code_execution_20250825'
     CODE_EXECUTION_20260120 = 'code_execution_20260120'
     CODE_EXECUTION_20260521 = 'code_execution_20260521'
-    VALUES = [
-      'direct', 'code_execution_20250825', 'code_execution_20260120', 'code_execution_20260521'
+    VALUES = %w[
+      direct code_execution_20250825 code_execution_20260120 code_execution_20260521
     ].freeze
     def self.from_value(value)
       value
@@ -25,6 +25,7 @@ module OctridevAnthropic
 
   class APIError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -69,6 +70,7 @@ module OctridevAnthropic
 
   class AuthenticationError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -113,6 +115,7 @@ module OctridevAnthropic
 
   class BillingError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -165,6 +168,7 @@ module OctridevAnthropic
     include RequestServerToolUseBlockCaller
     include RequestWebSearchToolResultBlockCaller
     include RequestWebFetchToolResultBlockCaller
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -212,7 +216,7 @@ module OctridevAnthropic
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -220,6 +224,7 @@ module OctridevAnthropic
 
   class GatewayTimeoutError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -264,6 +269,7 @@ module OctridevAnthropic
 
   class InvalidRequestError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -310,6 +316,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -394,8 +401,7 @@ module OctridevAnthropic
       user_id: 'user_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[user_id].freeze
 
     # @return [String] An external identifier for the user who is associated with
@@ -426,12 +432,14 @@ module OctridevAnthropic
   module Model
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       hash
     end
   end
 
   class NotFoundError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -476,6 +484,7 @@ module OctridevAnthropic
 
   class OverloadedError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -520,6 +529,7 @@ module OctridevAnthropic
 
   class PermissionError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -565,6 +575,7 @@ module OctridevAnthropic
   class PlainTextSource
     include ResponseDocumentBlockSource
     include RequestDocumentBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',
@@ -623,6 +634,7 @@ module OctridevAnthropic
 
   class RateLimitError
     include ErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'

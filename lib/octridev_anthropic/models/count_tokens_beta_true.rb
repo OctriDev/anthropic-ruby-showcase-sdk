@@ -9,8 +9,7 @@ module OctridevAnthropic
       original_input_tokens: 'original_input_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[original_input_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The original token count before context management was
@@ -163,38 +162,36 @@ module OctridevAnthropic
   end
 
   module BetaCountMessageTokensParamsToolsItem
-    VARIANTS = (
-      [
-        -> { BetaTool },
-        -> { BetaBashTool20241022 },
-        -> { BetaBashTool20250124 },
-        -> { BetaCodeExecutionTool20250522 },
-        -> { BetaCodeExecutionTool20250825 },
-        -> { BetaCodeExecutionTool20260120 },
-        -> { BetaCodeExecutionTool20260521 },
-        -> { BetaBrowserToolset20260801 },
-        -> { BetaComputerUseTool20241022 },
-        -> { BetaMemoryTool20250818 },
-        -> { BetaComputerUseTool20250124 },
-        -> { BetaTextEditor20241022 },
-        -> { BetaComputerUseTool20251124 },
-        -> { BetaComputerToolset20260801 },
-        -> { BetaTextEditor20250124 },
-        -> { BetaTextEditor20250429 },
-        -> { BetaTextEditor20250728 },
-        -> { BetaWebSearchTool20250305 },
-        -> { BetaWebFetchTool20250910 },
-        -> { BetaWebSearchTool20260209 },
-        -> { BetaWebFetchTool20260209 },
-        -> { BetaWebFetchTool20260309 },
-        -> { BetaWebSearchTool20260318 },
-        -> { BetaWebFetchTool20260318 },
-        -> { BetaAdvisorTool20260301 },
-        -> { BetaToolSearchToolBM2520251119 },
-        -> { BetaToolSearchToolRegex20251119 },
-        -> { BetaMCPToolset }
-      ]
-    ).freeze
+    VARIANTS = [
+      -> { BetaTool },
+      -> { BetaBashTool20241022 },
+      -> { BetaBashTool20250124 },
+      -> { BetaCodeExecutionTool20250522 },
+      -> { BetaCodeExecutionTool20250825 },
+      -> { BetaCodeExecutionTool20260120 },
+      -> { BetaCodeExecutionTool20260521 },
+      -> { BetaBrowserToolset20260801 },
+      -> { BetaComputerUseTool20241022 },
+      -> { BetaMemoryTool20250818 },
+      -> { BetaComputerUseTool20250124 },
+      -> { BetaTextEditor20241022 },
+      -> { BetaComputerUseTool20251124 },
+      -> { BetaComputerToolset20260801 },
+      -> { BetaTextEditor20250124 },
+      -> { BetaTextEditor20250429 },
+      -> { BetaTextEditor20250728 },
+      -> { BetaWebSearchTool20250305 },
+      -> { BetaWebFetchTool20250910 },
+      -> { BetaWebSearchTool20260209 },
+      -> { BetaWebFetchTool20260209 },
+      -> { BetaWebFetchTool20260309 },
+      -> { BetaWebSearchTool20260318 },
+      -> { BetaWebFetchTool20260318 },
+      -> { BetaAdvisorTool20260301 },
+      -> { BetaToolSearchToolBM2520251119 },
+      -> { BetaToolSearchToolRegex20251119 },
+      -> { BetaMCPToolset }
+    ].freeze
 
     def self.from_hash(hash)
       SdkModel.closest(VARIANTS.map(&:call), hash)

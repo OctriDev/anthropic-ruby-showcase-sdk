@@ -18,6 +18,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       type: 'type',
       description: 'description',
@@ -106,6 +107,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -118,6 +120,7 @@ module OctridevAnthropic
   # The model will use any available tools.
   class ToolChoiceAny
     include ToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       type: 'type'
@@ -166,6 +169,7 @@ module OctridevAnthropic
   # The model will automatically decide whether to use tools.
   class ToolChoiceAuto
     include ToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       type: 'type'
@@ -214,6 +218,7 @@ module OctridevAnthropic
   # The model will not be allowed to use tools.
   class ToolChoiceNone
     include ToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -258,6 +263,7 @@ module OctridevAnthropic
   # The model will use the specified tool with `tool_choice.name`.
   class ToolChoiceTool
     include ToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       name: 'name',
@@ -310,6 +316,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -385,7 +392,7 @@ module OctridevAnthropic
   module ToolSearchToolBM2520251119Type
     TOOL_SEARCH_TOOL_BM25_20251119 = 'tool_search_tool_bm25_20251119'
     TOOL_SEARCH_TOOL_BM25 = 'tool_search_tool_bm25'
-    VALUES = ['tool_search_tool_bm25_20251119', 'tool_search_tool_bm25'].freeze
+    VALUES = %w[tool_search_tool_bm25_20251119 tool_search_tool_bm25].freeze
     def self.from_value(value)
       value
     end
@@ -395,6 +402,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -470,7 +478,7 @@ module OctridevAnthropic
   module ToolSearchToolRegex20251119Type
     TOOL_SEARCH_TOOL_REGEX_20251119 = 'tool_search_tool_regex_20251119'
     TOOL_SEARCH_TOOL_REGEX = 'tool_search_tool_regex'
-    VALUES = ['tool_search_tool_regex_20251119', 'tool_search_tool_regex'].freeze
+    VALUES = %w[tool_search_tool_regex_20251119 tool_search_tool_regex].freeze
     def self.from_value(value)
       value
     end
@@ -481,8 +489,8 @@ module OctridevAnthropic
     UNAVAILABLE = 'unavailable'
     TOO_MANY_REQUESTS = 'too_many_requests'
     EXECUTION_TIME_EXCEEDED = 'execution_time_exceeded'
-    VALUES = [
-      'invalid_tool_input', 'unavailable', 'too_many_requests', 'execution_time_exceeded'
+    VALUES = %w[
+      invalid_tool_input unavailable too_many_requests execution_time_exceeded
     ].freeze
     def self.from_value(value)
       value

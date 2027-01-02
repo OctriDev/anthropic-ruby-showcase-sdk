@@ -9,6 +9,7 @@ module OctridevAnthropic
     include BetaFederationIssuerJwks
     include BetaFederationIssuerCreateParamsJwks
     include BetaFederationIssuerUpdateParamsJwks
+
     FIELDS = {
       ca_cert_pem: 'ca_cert_pem',
       discovery_base: 'discovery_base',
@@ -63,6 +64,7 @@ module OctridevAnthropic
     include BetaFederationIssuerJwks
     include BetaFederationIssuerCreateParamsJwks
     include BetaFederationIssuerUpdateParamsJwks
+
     FIELDS = {
       ca_cert_pem: 'ca_cert_pem',
       type: 'type',
@@ -117,6 +119,7 @@ module OctridevAnthropic
     include BetaFederationIssuerJwks
     include BetaFederationIssuerCreateParamsJwks
     include BetaFederationIssuerUpdateParamsJwks
+
     FIELDS = {
       keys: 'keys',
       type: 'type'

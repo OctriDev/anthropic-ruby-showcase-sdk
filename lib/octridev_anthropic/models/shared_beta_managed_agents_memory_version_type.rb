@@ -16,7 +16,7 @@ module OctridevAnthropic
     CREATED = 'created'
     MODIFIED = 'modified'
     DELETED = 'deleted'
-    VALUES = ['created', 'modified', 'deleted'].freeze
+    VALUES = %w[created modified deleted].freeze
     def self.from_value(value)
       value
     end
@@ -25,7 +25,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMemoryView
     BASIC = 'basic'
     FULL = 'full'
-    VALUES = ['basic', 'full'].freeze
+    VALUES = %w[basic full].freeze
     def self.from_value(value)
       value
     end
@@ -34,6 +34,7 @@ module OctridevAnthropic
   module BetaManagedAgentsModel
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       hash
     end
   end
@@ -97,6 +98,7 @@ module OctridevAnthropic
   # An object that defines additional configuration control over model use
   class BetaManagedAgentsModelConfigParams
     include BetaManagedAgentsModelParams
+
     FIELDS = {
       id: 'id',
       speed: 'speed',
@@ -156,6 +158,7 @@ module OctridevAnthropic
   # exhausted.
   class BetaManagedAgentsModelOverloadedError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -219,6 +222,7 @@ module OctridevAnthropic
   # The model request was rate-limited.
   class BetaManagedAgentsModelRateLimitedError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -276,6 +280,7 @@ module OctridevAnthropic
   # A model request failed for a reason other than overload or rate-limiting.
   class BetaManagedAgentsModelRequestFailedError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -333,7 +338,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMountMode
     READ_WRITE = 'read_write'
     READ_ONLY = 'read_only'
-    VALUES = ['read_write', 'read_only'].freeze
+    VALUES = %w[read_write read_only].freeze
     def self.from_value(value)
       value
     end
@@ -342,6 +347,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMultiagent
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'coordinator' => BetaManagedAgentsMultiagentCoordinator }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -359,6 +365,7 @@ module OctridevAnthropic
   # Resolved coordinator topology with a concrete agent roster.
   class BetaManagedAgentsMultiagentCoordinator
     include BetaManagedAgentsMultiagent
+
     FIELDS = {
       type: 'type',
       agents: 'agents'
@@ -417,6 +424,7 @@ module OctridevAnthropic
   # roster.
   class BetaManagedAgentsMultiagentCoordinatorParams
     include BetaManagedAgentsMultiagentParams
+
     FIELDS = {
       type: 'type',
       agents: 'agents'
@@ -477,6 +485,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMultiagentParams
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'coordinator' => BetaManagedAgentsMultiagentCoordinatorParams }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -494,6 +503,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMultiagentRosterEntry
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'agent' => BetaManagedAgentsAgentReference, 'advisor' => BetaManagedAgentsAdvisor }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -511,6 +521,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMultiagentRosterEntryParams
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       SdkModel.closest(
         [BetaManagedAgentsAgentParams, BetaManagedAgentsMultiagentSelfParams, BetaManagedAgentsAdvisorParams],
         hash
@@ -522,6 +533,7 @@ module OctridevAnthropic
   # Resolved server-side to a concrete agent reference.
   class BetaManagedAgentsMultiagentSelfParams
     include BetaManagedAgentsMultiagentRosterEntryParams
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -570,6 +582,7 @@ module OctridevAnthropic
   # The deployment's organization is disabled.
   class BetaManagedAgentsOrganizationDisabledDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -618,6 +631,7 @@ module OctridevAnthropic
   # The deployment's organization is disabled.
   class BetaManagedAgentsOrganizationDisabledRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'

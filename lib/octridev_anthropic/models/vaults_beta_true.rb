@@ -11,8 +11,7 @@ module OctridevAnthropic
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = %i[display_name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Human-readable name for the vault. 1-255 characters.
@@ -42,6 +41,7 @@ module OctridevAnthropic
   # Response containing a paginated list of vaults.
   class BetaManagedAgentsListVaultsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

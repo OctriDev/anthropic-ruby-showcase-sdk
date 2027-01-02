@@ -93,7 +93,7 @@ module OctridevAnthropic
     DELETED = 'deleted'
     EXPIRED = 'expired'
     PENDING = 'pending'
-    VALUES = ['accepted', 'deleted', 'expired', 'pending'].freeze
+    VALUES = %w[accepted deleted expired pending].freeze
     def self.from_value(value)
       value
     end

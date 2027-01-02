@@ -15,6 +15,7 @@ module OctridevAnthropic
   # A vault referenced by the deployment is archived.
   class BetaManagedAgentsVaultArchivedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -63,6 +64,7 @@ module OctridevAnthropic
   # A vault referenced by the deployment is archived.
   class BetaManagedAgentsVaultArchivedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -114,6 +116,7 @@ module OctridevAnthropic
   # A vault referenced by the deployment no longer exists.
   class BetaManagedAgentsVaultNotFoundDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -162,6 +165,7 @@ module OctridevAnthropic
   # A vault referenced by the deployment no longer exists.
   class BetaManagedAgentsVaultNotFoundRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -213,6 +217,7 @@ module OctridevAnthropic
   # Configuration for the web_fetch tool.
   class BetaManagedAgentsWebFetchToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -290,6 +295,7 @@ module OctridevAnthropic
   # Configuration override for the web_fetch tool.
   class BetaManagedAgentsWebFetchToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -388,6 +394,7 @@ module OctridevAnthropic
   # Configuration for the web_search tool.
   class BetaManagedAgentsWebSearchToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -468,6 +475,7 @@ module OctridevAnthropic
   # Configuration override for the web_search tool.
   class BetaManagedAgentsWebSearchToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -570,6 +578,7 @@ module OctridevAnthropic
   # The deployment's workspace was archived.
   class BetaManagedAgentsWorkspaceArchivedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -618,6 +627,7 @@ module OctridevAnthropic
   # The deployment's workspace was archived.
   class BetaManagedAgentsWorkspaceArchivedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -669,6 +679,7 @@ module OctridevAnthropic
   # Configuration for the write tool.
   class BetaManagedAgentsWriteToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',

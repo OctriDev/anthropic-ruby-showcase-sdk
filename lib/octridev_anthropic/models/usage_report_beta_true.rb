@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaAnalyticsUsageBucketedResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       data_refreshed_at: 'data_refreshed_at',
@@ -73,7 +74,7 @@ module OctridevAnthropic
   module BetaAnalyticsUsageBucketedResultSpeedPreset
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end
@@ -241,7 +242,7 @@ module OctridevAnthropic
     V_1_D = '1d'
     V_1_H = '1h'
     V_1_M = '1m'
-    VALUES = ['1d', '1h', '1m'].freeze
+    VALUES = %w[1d 1h 1m].freeze
     def self.from_value(value)
       value
     end
@@ -255,9 +256,9 @@ module OctridevAnthropic
     RBAC_GROUP_ID = 'rbac_group_id'
     SLACK_CHANNEL_ID = 'slack_channel_id'
     SPEED = 'speed'
-    VALUES = [
-      'context_window', 'inference_geo', 'model', 'product', 'rbac_group_id', 'slack_channel_id',
-      'speed'
+    VALUES = %w[
+      context_window inference_geo model product rbac_group_id slack_channel_id
+      speed
     ].freeze
     def self.from_value(value)
       value
@@ -267,7 +268,7 @@ module OctridevAnthropic
   module RetrieveBetaOrganizationsAnalyticsUsageReportSpeeds
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end

@@ -10,8 +10,7 @@ module OctridevAnthropic
       supported: 'supported'
     }.freeze
     REQUIRED_FIELDS = %i[supported].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether this capability is supported by the model.
@@ -152,6 +151,7 @@ module OctridevAnthropic
 
   class ListResponseModelInfo
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

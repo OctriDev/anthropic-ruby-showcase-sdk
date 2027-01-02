@@ -9,8 +9,7 @@ module OctridevAnthropic
       reason: 'reason'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[reason].freeze
 
     # @return [String] Optional free-text reason for the rotation, recorded for
@@ -41,8 +40,7 @@ module OctridevAnthropic
       reason: 'reason'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[reason].freeze
 
     # @return [String] Optional free-text reason for the rotation, recorded for

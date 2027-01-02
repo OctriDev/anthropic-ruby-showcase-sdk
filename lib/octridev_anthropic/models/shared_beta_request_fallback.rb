@@ -13,6 +13,7 @@ module OctridevAnthropic
   # runs flank the boundary, omitting…
   class BetaRequestFallbackBlock
     include BetaInputContentBlock
+
     FIELDS = {
       from: 'from',
       to: 'to',

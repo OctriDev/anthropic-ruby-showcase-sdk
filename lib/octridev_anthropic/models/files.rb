@@ -100,6 +100,7 @@ module OctridevAnthropic
 
   class FileListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

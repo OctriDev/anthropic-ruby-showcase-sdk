@@ -8,6 +8,7 @@ module OctridevAnthropic
   # deployment.
   class BetaManagedAgentsErrorDeploymentPausedReason
     include BetaManagedAgentsDeploymentPausedReason
+
     FIELDS = {
       type: 'type',
       error: 'error'
@@ -110,6 +111,7 @@ module OctridevAnthropic
   # Document referenced by file ID.
   class BetaManagedAgentsFileDocumentSource
     include BetaManagedAgentsDocumentSource
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id'
@@ -161,6 +163,7 @@ module OctridevAnthropic
   # Image referenced by file ID.
   class BetaManagedAgentsFileImageSource
     include BetaManagedAgentsImageSource
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id'
@@ -212,6 +215,7 @@ module OctridevAnthropic
   # A file resource referenced by the deployment no longer exists.
   class BetaManagedAgentsFileNotFoundDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -260,6 +264,7 @@ module OctridevAnthropic
   # A file resource referenced by the deployment no longer exists.
   class BetaManagedAgentsFileNotFoundRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -313,6 +318,7 @@ module OctridevAnthropic
     include BetaManagedAgentsGetSessionResource
     include BetaManagedAgentsSessionResource
     include BetaManagedAgentsUpdateSessionResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -376,6 +382,7 @@ module OctridevAnthropic
   # A file mounted into each session's container.
   class BetaManagedAgentsFileResourceConfig
     include BetaManagedAgentsSessionResourceConfig
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -432,6 +439,7 @@ module OctridevAnthropic
   class BetaManagedAgentsFileResourceParams
     include BetaManagedAgentsAddSessionResourceParams
     include BetaManagedAgentsSessionResourceParams
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id',
@@ -488,6 +496,7 @@ module OctridevAnthropic
   # Rubric referenced by a file uploaded via the Files API.
   class BetaManagedAgentsFileRubric
     include BetaManagedAgentsRubric
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id'
@@ -539,6 +548,7 @@ module OctridevAnthropic
   # Rubric referenced by a file uploaded via the Files API.
   class BetaManagedAgentsFileRubricParams
     include BetaManagedAgentsRubricParams
+
     FIELDS = {
       type: 'type',
       file_id: 'file_id'
@@ -591,6 +601,7 @@ module OctridevAnthropic
     include BetaManagedAgentsGetSessionResource
     include BetaManagedAgentsSessionResource
     include BetaManagedAgentsUpdateSessionResource
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -659,6 +670,7 @@ module OctridevAnthropic
   # token is write-only and never returned.
   class BetaManagedAgentsGitHubRepositoryResourceConfig
     include BetaManagedAgentsSessionResourceConfig
+
     FIELDS = {
       type: 'type',
       url: 'url',

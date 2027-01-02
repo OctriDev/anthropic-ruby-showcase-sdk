@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaContentBlockDeltaEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       delta: 'delta',
       index: 'index',
@@ -68,6 +69,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -83,6 +85,7 @@ module OctridevAnthropic
 
   class BetaContentBlockStartEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       content_block: 'content_block',
       index: 'index',
@@ -156,6 +159,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -171,6 +175,7 @@ module OctridevAnthropic
 
   class BetaContentBlockStopEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       index: 'index',
       type: 'type'

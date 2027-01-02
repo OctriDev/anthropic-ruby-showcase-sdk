@@ -49,6 +49,7 @@ module OctridevAnthropic
   # Model identifier and configuration applied to every pipeline stage.
   class BetaDreamModelConfigParams
     include BetaDreamModelParams
+
     FIELDS = {
       id: 'id',
       speed: 'speed'
@@ -88,12 +89,14 @@ module OctridevAnthropic
   module BetaDreamModelParams
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return BetaDreamModelConfigParams.from_hash(hash)
+
+      BetaDreamModelConfigParams.from_hash(hash)
     end
   end
 
   class BetaListDreamsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

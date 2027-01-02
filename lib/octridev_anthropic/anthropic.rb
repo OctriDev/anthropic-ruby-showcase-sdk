@@ -8054,8 +8054,17 @@ module OctridevAnthropic
   end
 
   class BetaOrganizationsAnalyticsNamespace
-    attr_reader :user_usage_report, :user_cost_report, :usage_report, :cost_report, :summaries, :users,
-                :apps, :skills, :connectors, :plugins, :artifacts
+    attr_reader :user_usage_report,
+                :user_cost_report,
+                :usage_report,
+                :cost_report,
+                :summaries,
+                :users,
+                :apps,
+                :skills,
+                :connectors,
+                :plugins,
+                :artifacts
 
     def initialize(config)
       @user_usage_report = BetaOrganizationsAnalyticsUserUsageReportNamespace.new(config)
@@ -8073,10 +8082,25 @@ module OctridevAnthropic
   end
 
   class BetaOrganizationsNamespace
-    attr_reader :invites, :users, :workspaces, :api_keys, :usage_report, :cost_report, :me,
-                :external_keys, :compliance_settings, :rate_limits, :spend_limits, :service_accounts,
-                :federation_issuers, :federation_rules, :spend_limit_increase_requests, :tunnels,
-                :rbac_groups, :rbac_roles, :analytics
+    attr_reader :invites,
+                :users,
+                :workspaces,
+                :api_keys,
+                :usage_report,
+                :cost_report,
+                :me,
+                :external_keys,
+                :compliance_settings,
+                :rate_limits,
+                :spend_limits,
+                :service_accounts,
+                :federation_issuers,
+                :federation_rules,
+                :spend_limit_increase_requests,
+                :tunnels,
+                :rbac_groups,
+                :rbac_roles,
+                :analytics
 
     SUB_NAMESPACES = {
       invites: BetaOrganizationsInvitesNamespace,
@@ -8109,8 +8133,20 @@ module OctridevAnthropic
   end
 
   class BetaNamespace
-    attr_reader :messages, :models, :files, :skills, :environments, :sessions, :agents, :deployments,
-                :deployment_runs, :vaults, :memory_stores, :user_profiles, :tunnels, :dreams,
+    attr_reader :messages,
+                :models,
+                :files,
+                :skills,
+                :environments,
+                :sessions,
+                :agents,
+                :deployments,
+                :deployment_runs,
+                :vaults,
+                :memory_stores,
+                :user_profiles,
+                :tunnels,
+                :dreams,
                 :organizations
 
     SUB_NAMESPACES = {

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaListResponseApiKey
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

@@ -71,7 +71,7 @@ module OctridevAnthropic
   module BetaRbacGroupSourceType
     DIRECT = 'direct'
     SCIM = 'scim'
-    VALUES = ['direct', 'scim'].freeze
+    VALUES = %w[direct scim].freeze
     def self.from_value(value)
       value
     end
@@ -90,6 +90,7 @@ module OctridevAnthropic
   class BetaRbacGroupScope
     include BetaSpendLimitScope
     include BetaSpendSummarySource
+
     FIELDS = {
       rbac_group_id: 'rbac_group_id',
       type: 'type'

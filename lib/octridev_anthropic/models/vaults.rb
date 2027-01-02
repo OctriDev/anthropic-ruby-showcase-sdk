@@ -54,8 +54,7 @@ module OctridevAnthropic
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[display_name metadata].freeze
 
     # @return [String] Updated human-readable name for the vault. 1-255

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaWebhookVaultArchivedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -58,6 +59,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -110,6 +112,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultCredentialArchivedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -165,6 +168,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultCredentialCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -220,6 +224,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultCredentialDeletedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -275,6 +280,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultCredentialRefreshFailedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -330,6 +336,7 @@ module OctridevAnthropic
 
   class BetaWebhookVaultDeletedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',

@@ -7,6 +7,7 @@ module OctridevAnthropic
   module BetaManagedAgentsAddSessionResource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'file' => BetaManagedAgentsFileResource }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -24,6 +25,7 @@ module OctridevAnthropic
   module BetaManagedAgentsAddSessionResourceParams
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'file' => BetaManagedAgentsFileResourceParams }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -41,6 +43,7 @@ module OctridevAnthropic
   # Paginated list of resources attached to a session.
   class BetaManagedAgentsListSessionResources
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

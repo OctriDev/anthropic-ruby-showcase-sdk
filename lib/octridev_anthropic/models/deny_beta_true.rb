@@ -9,8 +9,7 @@ module OctridevAnthropic
       suppress_notification: 'suppress_notification'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :suppress_notification

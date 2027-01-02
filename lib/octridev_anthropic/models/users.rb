@@ -94,7 +94,7 @@ module OctridevAnthropic
     DEVELOPER = 'developer'
     MANAGED = 'managed'
     USER = 'user'
-    VALUES = ['billing', 'claude_code_user', 'developer', 'managed', 'user'].freeze
+    VALUES = %w[billing claude_code_user developer managed user].freeze
     def self.from_value(value)
       value
     end

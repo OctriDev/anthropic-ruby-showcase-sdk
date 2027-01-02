@@ -818,9 +818,7 @@ module OctridevAnthropic
             timeout: timeout
           )
         rescue SdkTimeoutError, SdkNetworkError => e
-          if attempt >= retry_config.max_attempts || !repeatable
-            raise log_error(config, method, path, operation_id, e)
-          end
+          raise log_error(config, method, path, operation_id, e) if attempt >= retry_config.max_attempts || !repeatable
 
           sleep(backoff(retry_config, attempt))
           next
@@ -1416,6 +1414,7 @@ module OctridevAnthropic
     def self.serialize_headers(values, cookies: [])
       headers = values.each_with_object({}) do |(key, value), result|
         next if value.nil?
+
         result[key.to_s] = value.to_s
       end
       pairs = cookies.flatten
@@ -1529,7 +1528,7 @@ module OctridevAnthropic
 
     # Resolves all configured auth into [headers, query_params]. OAuth2 fetch
     # happens here, before the retry loop starts.
-    def self.resolve_auth(config, operation_id, call_headers)
+    def self.resolve_auth(config, _operation_id, call_headers)
       headers = {}
       query = {}
       auth = auth_for(config, call_headers)
@@ -1659,6 +1658,7 @@ module OctridevAnthropic
     # a key sent to an operation that declares the server deduplicates on it.
     def self.may_repeat_request?(method, operation_id, idempotency_key)
       return true if IDEMPOTENT_METHODS.include?(method)
+
       !idempotency_key.nil? && IDEMPOTENCY_KEY_OPERATIONS.include?(operation_id)
     end
 
@@ -1921,7 +1921,7 @@ module OctridevAnthropic
       response,
       stream_format,
       chunk_domain,
-      errors,
+      _errors,
       declares_error,
       error_frames,
       &block

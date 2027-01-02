@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Response for GET /v1/organizations/analytics/summaries.
   class BetaAnalyticsActivitySummaryResponse
     include ::Enumerable
+
     FIELDS = {
       summaries: 'summaries'
     }.freeze

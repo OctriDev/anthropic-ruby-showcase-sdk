@@ -8,6 +8,7 @@ module OctridevAnthropic
     include BetaInputContentBlock
     include BetaContentBlockSourceContentItem
     include BetaRequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       source: 'source',
@@ -80,6 +81,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -139,7 +141,7 @@ module OctridevAnthropic
   module BetaRequestImageTransformationsOversizedImage
     DOWNSIZE = 'downsize'
     ERROR = 'error'
-    VALUES = ['downsize', 'error'].freeze
+    VALUES = %w[downsize error].freeze
     def self.from_value(value)
       value
     end

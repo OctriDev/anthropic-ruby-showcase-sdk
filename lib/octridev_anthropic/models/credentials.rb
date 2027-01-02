@@ -13,6 +13,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -74,6 +75,7 @@ module OctridevAnthropic
   # immutable.
   class BetaManagedAgentsEnvironmentVariableUpdateParams
     include BetaManagedAgentsCredentialUpdateAuth
+
     FIELDS = {
       type: 'type',
       secret_value: 'secret_value',
@@ -144,8 +146,7 @@ module OctridevAnthropic
       body: 'body'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Substitute when the placeholder appears in a request
@@ -221,6 +222,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -238,6 +240,7 @@ module OctridevAnthropic
   # immutable.
   class BetaManagedAgentsMcpOauthUpdateParams
     include BetaManagedAgentsCredentialUpdateAuth
+
     FIELDS = {
       type: 'type',
       access_token: 'access_token',
@@ -302,6 +305,7 @@ module OctridevAnthropic
   # `mcp_server_url` is immutable.
   class BetaManagedAgentsStaticBearerUpdateParams
     include BetaManagedAgentsCredentialUpdateAuth
+
     FIELDS = {
       type: 'type',
       token: 'token'
@@ -354,6 +358,7 @@ module OctridevAnthropic
   # Updated HTTP Basic authentication parameters for the token endpoint.
   class BetaManagedAgentsTokenEndpointAuthBasicUpdateParam
     include BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'
@@ -406,6 +411,7 @@ module OctridevAnthropic
   # Updated POST body authentication parameters for the token endpoint.
   class BetaManagedAgentsTokenEndpointAuthPostUpdateParam
     include BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth
+
     FIELDS = {
       type: 'type',
       client_secret: 'client_secret'

@@ -22,6 +22,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -37,6 +38,7 @@ module OctridevAnthropic
 
   class ContentBlockSource
     include RequestDocumentBlockSource
+
     FIELDS = {
       content: 'content',
       type: 'type'
@@ -82,6 +84,7 @@ module OctridevAnthropic
   module ContentBlockSourceContentItem
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'image' => RequestImageBlock, 'text' => RequestTextBlock }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Authentication to an MCP server failed.
   class BetaManagedAgentsMcpAuthenticationFailedError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -67,6 +68,7 @@ module OctridevAnthropic
   # Failed to connect to an MCP server.
   class BetaManagedAgentsMcpConnectionFailedError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -128,6 +130,7 @@ module OctridevAnthropic
   # environment's network policy.
   class BetaManagedAgentsMcpEgressBlockedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -177,6 +180,7 @@ module OctridevAnthropic
   # environment's network policy.
   class BetaManagedAgentsMcpEgressBlockedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -228,6 +232,7 @@ module OctridevAnthropic
   # OAuth credential details for an MCP server.
   class BetaManagedAgentsMcpOauthAuthResponse
     include BetaManagedAgentsCredentialAuth
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url',
@@ -342,6 +347,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -358,6 +364,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMCPServer
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'url' => BetaManagedAgentsMCPServerURLDefinition }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -375,6 +382,7 @@ module OctridevAnthropic
   module BetaManagedAgentsMCPServerParams
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'url' => BetaManagedAgentsURLMCPServerParams }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -392,6 +400,7 @@ module OctridevAnthropic
   # URL-based MCP server connection as returned in API responses.
   class BetaManagedAgentsMCPServerURLDefinition
     include BetaManagedAgentsMCPServer
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -522,6 +531,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsMCPToolset
     include BetaManagedAgentsAgentTool
+
     FIELDS = {
       type: 'type',
       mcp_server_name: 'mcp_server_name',
@@ -659,6 +669,7 @@ module OctridevAnthropic
   # Configuration for tools from an MCP server defined in `mcp_servers`.
   class BetaManagedAgentsMCPToolsetParams
     include BetaManagedAgentsAgentToolParams
+
     FIELDS = {
       type: 'type',
       mcp_server_name: 'mcp_server_name',

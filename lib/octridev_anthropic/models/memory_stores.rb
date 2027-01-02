@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Confirmation that a `memory_store` was deleted.
   class BetaManagedAgentsDeletedMemoryStore
     include BetaManagedAgentsDeleteMemoryStoreResponse
+
     FIELDS = {
       type: 'type',
       id: 'id'
@@ -60,6 +61,7 @@ module OctridevAnthropic
   module BetaManagedAgentsDeleteMemoryStoreResponse
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store_deleted' => BetaManagedAgentsDeletedMemoryStore }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -77,6 +79,7 @@ module OctridevAnthropic
   module BetaManagedAgentsGetMemoryStoreResponse
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaManagedAgentsMemoryStore }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -98,8 +101,7 @@ module OctridevAnthropic
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[name description metadata].freeze
 
     # @return [String] New human-readable name for the store. 1–255 characters; no
@@ -136,6 +138,7 @@ module OctridevAnthropic
   module BetaManagedAgentsUpdateMemoryStoreResponse
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaManagedAgentsMemoryStore }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

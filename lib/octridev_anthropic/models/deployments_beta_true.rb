@@ -94,6 +94,7 @@ module OctridevAnthropic
   # Paginated list of deployments.
   class BetaManagedAgentsListDeploymentsData
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

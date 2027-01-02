@@ -84,6 +84,7 @@ module OctridevAnthropic
 
   class BetaFederationRuleListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

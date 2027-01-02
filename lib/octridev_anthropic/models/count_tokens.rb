@@ -102,31 +102,29 @@ module OctridevAnthropic
   end
 
   module CountMessageTokensParamsToolsItem
-    VARIANTS = (
-      [
-        -> { Tool },
-        -> { BashTool20250124 },
-        -> { CodeExecutionTool20250522 },
-        -> { CodeExecutionTool20250825 },
-        -> { CodeExecutionTool20260120 },
-        -> { CodeExecutionTool20260521 },
-        -> { BrowserToolset20260801 },
-        -> { MemoryTool20250818 },
-        -> { ComputerToolset20260801 },
-        -> { TextEditor20250124 },
-        -> { TextEditor20250429 },
-        -> { TextEditor20250728 },
-        -> { WebSearchTool20250305 },
-        -> { WebFetchTool20250910 },
-        -> { WebSearchTool20260209 },
-        -> { WebFetchTool20260209 },
-        -> { WebFetchTool20260309 },
-        -> { WebSearchTool20260318 },
-        -> { WebFetchTool20260318 },
-        -> { ToolSearchToolBM2520251119 },
-        -> { ToolSearchToolRegex20251119 }
-      ]
-    ).freeze
+    VARIANTS = [
+      -> { Tool },
+      -> { BashTool20250124 },
+      -> { CodeExecutionTool20250522 },
+      -> { CodeExecutionTool20250825 },
+      -> { CodeExecutionTool20260120 },
+      -> { CodeExecutionTool20260521 },
+      -> { BrowserToolset20260801 },
+      -> { MemoryTool20250818 },
+      -> { ComputerToolset20260801 },
+      -> { TextEditor20250124 },
+      -> { TextEditor20250429 },
+      -> { TextEditor20250728 },
+      -> { WebSearchTool20250305 },
+      -> { WebFetchTool20250910 },
+      -> { WebSearchTool20260209 },
+      -> { WebFetchTool20260209 },
+      -> { WebFetchTool20260309 },
+      -> { WebSearchTool20260318 },
+      -> { WebFetchTool20260318 },
+      -> { ToolSearchToolBM2520251119 },
+      -> { ToolSearchToolRegex20251119 }
+    ].freeze
 
     def self.from_hash(hash)
       SdkModel.closest(VARIANTS.map(&:call), hash)
@@ -138,8 +136,7 @@ module OctridevAnthropic
       input_tokens: 'input_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[input_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The total number of tokens across the provided list of

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaRequestCharLocationCitation
     include BetaRequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -24,7 +25,11 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_char_index, :start_char_index,
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_char_index,
+                :start_char_index,
                 :type
 
     def initialize(**attributes)
@@ -64,8 +69,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :enabled
@@ -95,6 +99,7 @@ module OctridevAnthropic
   # string content is not allowed.
   class BetaRequestCompactionBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -161,6 +166,7 @@ module OctridevAnthropic
   # directory.
   class BetaRequestContainerUploadBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       file_id: 'file_id',
@@ -217,6 +223,7 @@ module OctridevAnthropic
 
   class BetaRequestContentBlockLocationCitation
     include BetaRequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -291,8 +298,7 @@ module OctridevAnthropic
       succeeded: 'succeeded'
     }.freeze
     REQUIRED_FIELDS = %i[canceled errored expired processing succeeded].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of requests in the Message Batch that have been
@@ -335,6 +341,7 @@ module OctridevAnthropic
   # Code execution result with encrypted stdout for PFC + web_search results.
   class BetaRequestEncryptedCodeExecutionResultBlock
     include BetaRequestCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       encrypted_stdout: 'encrypted_stdout',
@@ -389,6 +396,7 @@ module OctridevAnthropic
 
   class BetaRequestPageLocationCitation
     include BetaRequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -407,7 +415,11 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_page_number, :start_page_number,
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_page_number,
+                :start_page_number,
                 :type
 
     def initialize(**attributes)
@@ -444,6 +456,7 @@ module OctridevAnthropic
 
   class BetaRequestRedactedThinkingBlock
     include BetaInputContentBlock
+
     FIELDS = {
       data: 'data',
       type: 'type'
@@ -496,6 +509,7 @@ module OctridevAnthropic
 
   class BetaRequestThinkingBlock
     include BetaInputContentBlock
+
     FIELDS = {
       signature: 'signature',
       thinking: 'thinking',

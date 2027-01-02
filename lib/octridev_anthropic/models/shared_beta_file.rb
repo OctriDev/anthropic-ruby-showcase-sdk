@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaFileDocumentSource
     include BetaRequestDocumentBlockSource
+
     FIELDS = {
       file_id: 'file_id',
       type: 'type'
@@ -50,6 +51,7 @@ module OctridevAnthropic
 
   class BetaFileImageSource
     include BetaRequestImageBlockSource
+
     FIELDS = {
       file_id: 'file_id',
       type: 'type'

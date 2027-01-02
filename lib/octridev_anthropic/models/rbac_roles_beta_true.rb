@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaRbacRoleList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',

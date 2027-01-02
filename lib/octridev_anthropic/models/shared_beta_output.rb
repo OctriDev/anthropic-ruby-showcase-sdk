@@ -12,6 +12,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -30,6 +31,7 @@ module OctridevAnthropic
   # it. The input store is never mutated.
   class BetaOutputBehaviorCreateNew
     include BetaOutputBehavior
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -80,6 +82,7 @@ module OctridevAnthropic
   # input, so the job consolidates the store in place.
   class BetaOutputBehaviorUpdateExisting
     include BetaOutputBehavior
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id'
@@ -181,8 +184,7 @@ module OctridevAnthropic
       thinking_tokens: 'thinking_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[thinking_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of output tokens the model generated as internal

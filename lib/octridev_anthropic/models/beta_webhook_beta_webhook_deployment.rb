@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaWebhookDeploymentArchivedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -58,6 +59,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -110,6 +112,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentDeletedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -162,6 +165,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentPausedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -214,6 +218,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentRunFailedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -266,6 +271,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentRunStartedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -318,6 +324,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentRunSucceededEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -370,6 +377,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentUnpausedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -422,6 +430,7 @@ module OctridevAnthropic
 
   class BetaWebhookDeploymentUpdatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',

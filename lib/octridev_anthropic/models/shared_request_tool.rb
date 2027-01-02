@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Tool reference block that can be included in tool_result content.
   class RequestToolReferenceBlock
     include RequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       tool_name: 'tool_name',
@@ -63,6 +64,7 @@ module OctridevAnthropic
 
   class RequestToolResultBlock
     include InputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -131,6 +133,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -146,6 +149,7 @@ module OctridevAnthropic
 
   class RequestToolSearchToolResultBlock
     include InputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -212,6 +216,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -227,6 +232,7 @@ module OctridevAnthropic
 
   class RequestToolSearchToolResultError
     include RequestToolSearchToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -280,6 +286,7 @@ module OctridevAnthropic
 
   class RequestToolSearchToolSearchResultBlock
     include RequestToolSearchToolResultBlockContent
+
     FIELDS = {
       tool_references: 'tool_references',
       type: 'type'
@@ -331,6 +338,7 @@ module OctridevAnthropic
 
   class RequestToolUseBlock
     include InputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       caller: 'caller',
@@ -400,6 +408,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

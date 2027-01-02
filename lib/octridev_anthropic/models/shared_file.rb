@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class FileDocumentSource
     include RequestDocumentBlockSource
+
     FIELDS = {
       file_id: 'file_id',
       type: 'type'
@@ -50,6 +51,7 @@ module OctridevAnthropic
 
   class FileImageSource
     include RequestImageBlockSource
+
     FIELDS = {
       file_id: 'file_id',
       type: 'type'

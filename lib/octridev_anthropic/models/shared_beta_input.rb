@@ -33,6 +33,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -49,7 +50,7 @@ module OctridevAnthropic
   module BetaInputMessageClearAtPreset
     NEXT_USER_MESSAGE = 'next_user_message'
     NEVER = 'never'
-    VALUES = ['next_user_message', 'never'].freeze
+    VALUES = %w[next_user_message never].freeze
     def self.from_value(value)
       value
     end
@@ -108,7 +109,7 @@ module OctridevAnthropic
     USER = 'user'
     ASSISTANT = 'assistant'
     SYSTEM = 'system'
-    VALUES = ['user', 'assistant', 'system'].freeze
+    VALUES = %w[user assistant system].freeze
     def self.from_value(value)
       value
     end
@@ -210,6 +211,7 @@ module OctridevAnthropic
 
   class BetaInputTokensTrigger
     include BetaClearToolUses20250919Trigger
+
     FIELDS = {
       type: 'type',
       value: 'value'

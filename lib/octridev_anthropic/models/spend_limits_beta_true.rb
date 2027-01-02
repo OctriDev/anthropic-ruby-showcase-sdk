@@ -53,7 +53,7 @@ module OctridevAnthropic
     DAILY = 'daily'
     MONTHLY = 'monthly'
     WEEKLY = 'weekly'
-    VALUES = ['daily', 'monthly', 'weekly'].freeze
+    VALUES = %w[daily monthly weekly].freeze
     def self.from_value(value)
       value
     end

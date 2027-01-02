@@ -8,7 +8,7 @@ module OctridevAnthropic
     CODE_EXECUTION = 'code_execution'
     TOKENS = 'tokens'
     WEB_SEARCH = 'web_search'
-    VALUES = ['code_execution', 'tokens', 'web_search'].freeze
+    VALUES = %w[code_execution tokens web_search].freeze
     def self.from_value(value)
       value
     end
@@ -22,9 +22,9 @@ module OctridevAnthropic
     CLAUDE_IN_CHROME = 'claude_in_chrome'
     COWORK = 'cowork'
     OFFICE_AGENT = 'office_agent'
-    VALUES = [
-      'chat', 'claude-tag', 'claude_code', 'claude_design', 'claude_in_chrome', 'cowork',
-      'office_agent'
+    VALUES = %w[
+      chat claude-tag claude_code claude_design claude_in_chrome cowork
+      office_agent
     ].freeze
     def self.from_value(value)
       value
@@ -34,7 +34,7 @@ module OctridevAnthropic
   module BetaAnalyticsSortOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end

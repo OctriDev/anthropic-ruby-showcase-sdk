@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaBase64ImageSource
     include BetaRequestImageBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',
@@ -70,6 +71,7 @@ module OctridevAnthropic
   class BetaBase64PDFSource
     include BetaResponseDocumentBlockSource
     include BetaRequestDocumentBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',

@@ -9,6 +9,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -121,6 +122,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -216,6 +218,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -282,6 +285,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -346,7 +350,7 @@ module OctridevAnthropic
   module BetaManagedAgentsSpeed
     STANDARD = 'standard'
     FAST = 'fast'
-    VALUES = ['standard', 'fast'].freeze
+    VALUES = %w[standard fast].freeze
     def self.from_value(value)
       value
     end
@@ -355,6 +359,7 @@ module OctridevAnthropic
   # Static bearer token credential details for an MCP server.
   class BetaManagedAgentsStaticBearerAuthResponse
     include BetaManagedAgentsCredentialAuth
+
     FIELDS = {
       type: 'type',
       mcp_server_url: 'mcp_server_url'
@@ -407,6 +412,7 @@ module OctridevAnthropic
   module BetaManagedAgentsStruct
     def self.from_hash(value)
       return nil if value.nil?
+
       value
     end
   end
@@ -414,6 +420,7 @@ module OctridevAnthropic
   module BetaManagedAgentsSystemContentBlock
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => BetaManagedAgentsTextBlock }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -435,6 +442,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -505,6 +513,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSystemMessageEventParams
     include BetaManagedAgentsDeploymentInitialEventParams
     include BetaManagedAgentsEventParams
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -563,6 +572,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSystemContentBlock
     include BetaManagedAgentsToolResultContentBlock
     include BetaManagedAgentsUserContentBlock
+
     FIELDS = {
       type: 'type',
       text: 'text'
@@ -614,6 +624,7 @@ module OctridevAnthropic
   # Rubric content provided inline as text.
   class BetaManagedAgentsTextRubric
     include BetaManagedAgentsRubric
+
     FIELDS = {
       type: 'type',
       content: 'content'
@@ -666,6 +677,7 @@ module OctridevAnthropic
   # Rubric content provided inline as text.
   class BetaManagedAgentsTextRubricParams
     include BetaManagedAgentsRubricParams
+
     FIELDS = {
       type: 'type',
       content: 'content'

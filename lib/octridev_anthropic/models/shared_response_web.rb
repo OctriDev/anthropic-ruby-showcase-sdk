@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class ResponseWebFetchResultBlock
     include ResponseWebFetchToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       retrieved_at: 'retrieved_at',
@@ -64,6 +65,7 @@ module OctridevAnthropic
   class ResponseWebFetchToolResultBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       caller: 'caller',
       content: 'content',
@@ -127,6 +129,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -148,6 +151,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -163,6 +167,7 @@ module OctridevAnthropic
 
   class ResponseWebFetchToolResultError
     include ResponseWebFetchToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       type: 'type'
@@ -265,6 +270,7 @@ module OctridevAnthropic
   class ResponseWebSearchResultLocationCitation
     include CitationsDeltaCitation
     include ResponseTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       encrypted_index: 'encrypted_index',
@@ -317,6 +323,7 @@ module OctridevAnthropic
   class ResponseWebSearchToolResultBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       caller: 'caller',
       content: 'content',
@@ -380,6 +387,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

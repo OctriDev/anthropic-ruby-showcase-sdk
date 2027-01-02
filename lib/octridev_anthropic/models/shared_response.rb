@@ -7,6 +7,7 @@ module OctridevAnthropic
   class ResponseCharLocationCitation
     include CitationsDeltaCitation
     include ResponseTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -26,8 +27,13 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title file_id].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_char_index, :file_id,
-                :start_char_index, :type
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_char_index,
+                :file_id,
+                :start_char_index,
+                :type
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -66,8 +72,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     attr_reader :enabled
@@ -94,6 +99,7 @@ module OctridevAnthropic
   class ResponseContainerUploadBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       file_id: 'file_id',
       type: 'type'
@@ -143,6 +149,7 @@ module OctridevAnthropic
   class ResponseContentBlockLocationCitation
     include CitationsDeltaCitation
     include ResponseTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -212,6 +219,7 @@ module OctridevAnthropic
   # Code execution result with encrypted stdout for PFC + web_search results.
   class ResponseEncryptedCodeExecutionResultBlock
     include ResponseCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       encrypted_stdout: 'encrypted_stdout',
@@ -267,6 +275,7 @@ module OctridevAnthropic
   class ResponsePageLocationCitation
     include CitationsDeltaCitation
     include ResponseTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       document_index: 'document_index',
@@ -286,8 +295,13 @@ module OctridevAnthropic
     }.freeze
     NULLABLE_FIELDS = %i[document_title file_id].freeze
 
-    attr_reader :cited_text, :document_index, :document_title, :end_page_number, :file_id,
-                :start_page_number, :type
+    attr_reader :cited_text,
+                :document_index,
+                :document_title,
+                :end_page_number,
+                :file_id,
+                :start_page_number,
+                :type
 
     def initialize(**attributes)
       SdkModel.assign(self, attributes)
@@ -324,6 +338,7 @@ module OctridevAnthropic
   class ResponseRedactedThinkingBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       data: 'data',
       type: 'type'
@@ -379,6 +394,7 @@ module OctridevAnthropic
   class ResponseSearchResultLocationCitation
     include CitationsDeltaCitation
     include ResponseTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       end_block_index: 'end_block_index',
@@ -453,6 +469,7 @@ module OctridevAnthropic
   class ResponseThinkingBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       signature: 'signature',
       thinking: 'thinking',

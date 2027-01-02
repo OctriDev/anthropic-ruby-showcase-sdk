@@ -12,8 +12,7 @@ module OctridevAnthropic
       metadata: 'metadata'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Human-readable name for the store. Required; 1–255
@@ -51,6 +50,7 @@ module OctridevAnthropic
   module BetaManagedAgentsCreateMemoryStoreResponse
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'memory_store' => BetaManagedAgentsMemoryStore }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -69,6 +69,7 @@ module OctridevAnthropic
   # first).
   class BetaManagedAgentsListMemoryStoresResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

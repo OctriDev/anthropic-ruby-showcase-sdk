@@ -7,7 +7,7 @@ module OctridevAnthropic
   module BetaAnalyticsUsageUsersItemSpeedPreset
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end
@@ -154,7 +154,7 @@ module OctridevAnthropic
     REQUESTS = 'requests'
     TOTAL_TOKENS = 'total_tokens'
     UNCACHED_INPUT_TOKENS = 'uncached_input_tokens'
-    VALUES = ['output_tokens', 'requests', 'total_tokens', 'uncached_input_tokens'].freeze
+    VALUES = %w[output_tokens requests total_tokens uncached_input_tokens].freeze
     def self.from_value(value)
       value
     end
@@ -162,6 +162,7 @@ module OctridevAnthropic
 
   class BetaAnalyticsUsageUsersResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       data_refreshed_at: 'data_refreshed_at',
@@ -234,9 +235,9 @@ module OctridevAnthropic
     RBAC_GROUP_ID = 'rbac_group_id'
     SLACK_CHANNEL_ID = 'slack_channel_id'
     SPEED = 'speed'
-    VALUES = [
-      'context_window', 'inference_geo', 'model', 'product', 'rbac_group_id', 'slack_channel_id',
-      'speed'
+    VALUES = %w[
+      context_window inference_geo model product rbac_group_id slack_channel_id
+      speed
     ].freeze
     def self.from_value(value)
       value
@@ -246,7 +247,7 @@ module OctridevAnthropic
   module RetrieveBetaOrganizationsAnalyticsUserUsageReportSpeeds
     FAST = 'fast'
     STANDARD = 'standard'
-    VALUES = ['fast', 'standard'].freeze
+    VALUES = %w[fast standard].freeze
     def self.from_value(value)
       value
     end

@@ -9,6 +9,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -88,13 +89,15 @@ module OctridevAnthropic
   module BetaManagedAgentsAgentUnionParams
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
-      return BetaManagedAgentsAgentParams.from_hash(hash)
+
+      BetaManagedAgentsAgentParams.from_hash(hash)
     end
   end
 
   # Tool calls are automatically approved without user confirmation.
   class BetaManagedAgentsAlwaysAllowPolicy
     include BetaManagedAgentsPermissionPolicy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -143,6 +146,7 @@ module OctridevAnthropic
   # Tool calls require user confirmation before execution.
   class BetaManagedAgentsAlwaysAskPolicy
     include BetaManagedAgentsPermissionPolicy
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -191,6 +195,7 @@ module OctridevAnthropic
   # A resolved Anthropic-managed skill.
   class BetaManagedAgentsAnthropicSkill
     include BetaManagedAgentsSkill
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -241,6 +246,7 @@ module OctridevAnthropic
   # An Anthropic-managed skill.
   class BetaManagedAgentsAnthropicSkillParams
     include BetaManagedAgentsSkillParams
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -297,6 +303,7 @@ module OctridevAnthropic
   # session).
   class BetaManagedAgentsApiActor
     include BetaManagedAgentsActor
+
     FIELDS = {
       type: 'type',
       api_key_id: 'api_key_id'
@@ -349,6 +356,7 @@ module OctridevAnthropic
   # Base64-encoded document data.
   class BetaManagedAgentsBase64DocumentSource
     include BetaManagedAgentsDocumentSource
+
     FIELDS = {
       type: 'type',
       media_type: 'media_type',
@@ -403,6 +411,7 @@ module OctridevAnthropic
   # Base64-encoded image data.
   class BetaManagedAgentsBase64ImageSource
     include BetaManagedAgentsImageSource
+
     FIELDS = {
       type: 'type',
       media_type: 'media_type',
@@ -458,6 +467,7 @@ module OctridevAnthropic
   # Configuration for the bash tool.
   class BetaManagedAgentsBashToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -532,6 +542,7 @@ module OctridevAnthropic
   # Configuration override for the bash tool.
   class BetaManagedAgentsBashToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -614,6 +625,7 @@ module OctridevAnthropic
   # succeed; the caller must resolve the billing state.
   class BetaManagedAgentsBillingError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -670,6 +682,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsBranchCheckout
     include BetaManagedAgentsRepositoryCheckout
+
     FIELDS = {
       type: 'type',
       name: 'name'
@@ -721,6 +734,7 @@ module OctridevAnthropic
   module BetaManagedAgentsBudget
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'limit' => BetaManagedAgentsBudgetLimit }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

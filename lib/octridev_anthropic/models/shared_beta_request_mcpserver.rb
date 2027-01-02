@@ -10,8 +10,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[allowed_tools enabled].freeze
 
     attr_reader :allowed_tools, :enabled

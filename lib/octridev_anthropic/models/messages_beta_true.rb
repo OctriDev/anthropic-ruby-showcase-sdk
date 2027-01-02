@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaGetMessagesUsageReportResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',
@@ -63,9 +64,9 @@ module OctridevAnthropic
     SERVICE_TIER = 'service_tier'
     SPEED = 'speed'
     WORKSPACE_ID = 'workspace_id'
-    VALUES = [
-      'account_id', 'api_key_id', 'context_window', 'inference_geo', 'model', 'service_account_id',
-      'service_tier', 'speed', 'workspace_id'
+    VALUES = %w[
+      account_id api_key_id context_window inference_geo model service_account_id
+      service_tier speed workspace_id
     ].freeze
     def self.from_value(value)
       value
@@ -219,7 +220,7 @@ module OctridevAnthropic
     V_1_D = '1d'
     V_1_H = '1h'
     V_1_M = '1m'
-    VALUES = ['1d', '1h', '1m'].freeze
+    VALUES = %w[1d 1h 1m].freeze
     def self.from_value(value)
       value
     end
@@ -232,7 +233,7 @@ module OctridevAnthropic
     PRIORITY = 'priority'
     PRIORITY_ON_DEMAND = 'priority_on_demand'
     STANDARD = 'standard'
-    VALUES = ['batch', 'flex', 'flex_discount', 'priority', 'priority_on_demand', 'standard'].freeze
+    VALUES = %w[batch flex flex_discount priority priority_on_demand standard].freeze
     def self.from_value(value)
       value
     end

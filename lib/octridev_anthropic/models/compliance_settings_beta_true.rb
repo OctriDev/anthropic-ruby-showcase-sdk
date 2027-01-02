@@ -61,6 +61,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -76,6 +77,7 @@ module OctridevAnthropic
 
   class BetaComplianceSettingsStateDisabled
     include BetaComplianceSettingsState
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -123,6 +125,7 @@ module OctridevAnthropic
 
   class BetaComplianceSettingsStateDisabledParams
     include BetaComplianceSettingsUpdateParamsState
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -170,6 +173,7 @@ module OctridevAnthropic
 
   class BetaComplianceSettingsStateEnabled
     include BetaComplianceSettingsState
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -217,6 +221,7 @@ module OctridevAnthropic
 
   class BetaComplianceSettingsStateEnabledParams
     include BetaComplianceSettingsUpdateParamsState
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -305,6 +310,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

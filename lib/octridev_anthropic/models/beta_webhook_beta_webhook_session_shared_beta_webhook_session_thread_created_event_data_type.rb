@@ -20,6 +20,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionThreadIdledEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -75,6 +76,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionThreadTerminatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -130,6 +132,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionUpdatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',

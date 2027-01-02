@@ -86,6 +86,7 @@ module OctridevAnthropic
   class BetaThinkingConfigAdaptive
     include BetaThinkingConfigParam
     include BetaFallbackConfigV2Thinking
+
     FIELDS = {
       block_binding: 'block_binding',
       display: 'display',
@@ -152,6 +153,7 @@ module OctridevAnthropic
   class BetaThinkingConfigDisabled
     include BetaThinkingConfigParam
     include BetaFallbackConfigV2Thinking
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -200,6 +202,7 @@ module OctridevAnthropic
   class BetaThinkingConfigEnabled
     include BetaThinkingConfigParam
     include BetaFallbackConfigV2Thinking
+
     FIELDS = {
       block_binding: 'block_binding',
       budget_tokens: 'budget_tokens',
@@ -278,6 +281,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -295,7 +299,7 @@ module OctridevAnthropic
     SUMMARIZED = 'summarized'
     OMITTED = 'omitted'
     UPDATES = 'updates'
-    VALUES = ['summarized', 'omitted', 'updates'].freeze
+    VALUES = %w[summarized omitted updates].freeze
     def self.from_value(value)
       value
     end
@@ -358,9 +362,9 @@ module OctridevAnthropic
     PREFIX_BINDING_MISMATCH = 'prefix_binding_mismatch'
     ORGANIZATION_BINDING_MISMATCH = 'organization_binding_mismatch'
     END_USER_BINDING_MISMATCH = 'end_user_binding_mismatch'
-    VALUES = [
-      'model_binding_mismatch', 'prefix_binding_mismatch', 'organization_binding_mismatch',
-      'end_user_binding_mismatch'
+    VALUES = %w[
+      model_binding_mismatch prefix_binding_mismatch organization_binding_mismatch
+      end_user_binding_mismatch
     ].freeze
     def self.from_value(value)
       value
@@ -384,7 +388,7 @@ module OctridevAnthropic
   module BetaThinkingPrefixMismatchBehavior
     ERROR = 'error'
     DROP_BLOCK = 'drop_block'
-    VALUES = ['error', 'drop_block'].freeze
+    VALUES = %w[error drop_block].freeze
     def self.from_value(value)
       value
     end

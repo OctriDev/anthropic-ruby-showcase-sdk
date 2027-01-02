@@ -26,8 +26,7 @@ module OctridevAnthropic
       distinct_projects_used_count distinct_shared_artifacts_viewed_count distinct_skills_used_count
       message_count shared_conversations_viewed_count thinking_message_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       distinct_connectors_used_count distinct_conversation_count distinct_files_uploaded_count
       distinct_projects_used_count distinct_shared_artifacts_viewed_count distinct_skills_used_count
@@ -221,8 +220,7 @@ module OctridevAnthropic
       distinct_connectors_used_count distinct_session_count distinct_skills_used_count message_count
       skills_used_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       distinct_connectors_used_count distinct_plugins_used_count distinct_session_count
       distinct_skills_used_count edit_tool_count file_edit_count multi_edit_tool_count
@@ -320,8 +318,7 @@ module OctridevAnthropic
       distinct_projects_created_count distinct_projects_used_count distinct_session_count
       message_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_projects_used_count distinct_session_count].freeze
 
     # @return [Integer] Number of distinct Claude Design projects created. Exact
@@ -365,8 +362,7 @@ module OctridevAnthropic
       removed_count: 'removed_count'
     }.freeze
     REQUIRED_FIELDS = %i[added_count removed_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Lines of code added
@@ -464,8 +460,7 @@ module OctridevAnthropic
       connectors_used_count distinct_connectors_used_count distinct_session_count
       distinct_skills_used_count message_count skills_used_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[
       distinct_connectors_used_count distinct_session_count distinct_skills_used_count
     ].freeze
@@ -519,8 +514,7 @@ module OctridevAnthropic
     REQUIRED_FIELDS = %i[
       delegation_count distinct_session_count message_count remote_compute_job_count skills_used_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_count].freeze
 
     # @return [Integer] Number of delegations (handoffs to a specialized agent) in
@@ -564,8 +558,7 @@ module OctridevAnthropic
       rejected_count: 'rejected_count'
     }.freeze
     REQUIRED_FIELDS = %i[accepted_count rejected_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of tool proposals accepted

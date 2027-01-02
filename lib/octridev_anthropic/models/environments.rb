@@ -52,7 +52,7 @@ module OctridevAnthropic
   module BetaPublicEnvironmentUpdateRequestScopePreset
     ORGANIZATION = 'organization'
     ACCOUNT = 'account'
-    VALUES = ['organization', 'account'].freeze
+    VALUES = %w[organization account].freeze
     def self.from_value(value)
       value
     end
@@ -116,6 +116,7 @@ module OctridevAnthropic
   module BetaPublicEnvironmentUpdateRequestConfig
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'cloud' => BetaCloudConfigParams, 'self_hosted' => BetaSelfHostedConfigParams }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

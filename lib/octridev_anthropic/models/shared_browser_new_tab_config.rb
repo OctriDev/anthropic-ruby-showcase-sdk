@@ -11,8 +11,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -49,8 +48,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -87,8 +85,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -125,8 +122,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -163,8 +159,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -201,8 +196,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -239,8 +233,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -277,8 +270,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -314,6 +306,7 @@ module OctridevAnthropic
   # it (at most one state change per `download_id` per result).
   class BrowserStateChangeDownloadCompleted
     include RequestBrowserStateBlockStateChangesItem
+
     FIELDS = {
       download_id: 'download_id',
       path: 'path',
@@ -378,6 +371,7 @@ module OctridevAnthropic
   # A file download that failed — or was cancelled — during this call.
   class BrowserStateChangeDownloadFailed
     include RequestBrowserStateBlockStateChangesItem
+
     FIELDS = {
       download_id: 'download_id',
       error: 'error',
@@ -437,6 +431,7 @@ module OctridevAnthropic
   # A file download that started during this call.
   class BrowserStateChangeDownloadStarted
     include RequestBrowserStateBlockStateChangesItem
+
     FIELDS = {
       download_id: 'download_id',
       type: 'type',
@@ -497,6 +492,7 @@ module OctridevAnthropic
   # inventory.
   class BrowserStateChangeTabOpened
     include RequestBrowserStateBlockStateChangesItem
+
     FIELDS = {
       tab_id: 'tab_id',
       type: 'type'
@@ -559,8 +555,7 @@ module OctridevAnthropic
       url: 'url'
     }.freeze
     REQUIRED_FIELDS = %i[tab_id title url].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether this tab is the active tab after this call.
@@ -599,8 +594,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -637,6 +631,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       cache_control: 'cache_control',
       configs: 'configs',

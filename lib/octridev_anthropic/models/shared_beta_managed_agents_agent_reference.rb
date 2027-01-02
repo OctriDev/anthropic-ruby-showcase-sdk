@@ -7,6 +7,7 @@ module OctridevAnthropic
   # A resolved agent reference with a concrete version.
   class BetaManagedAgentsAgentReference
     include BetaManagedAgentsMultiagentRosterEntry
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -60,6 +61,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -120,6 +122,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -180,6 +183,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -253,6 +257,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -329,6 +334,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -356,6 +362,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -383,6 +390,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -405,6 +413,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -423,6 +432,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -493,6 +503,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsAgentToolset20260401
     include BetaManagedAgentsAgentTool
+
     FIELDS = {
       type: 'type',
       default_config: 'default_config',
@@ -553,6 +564,7 @@ module OctridevAnthropic
   # of tools available to the agent.
   class BetaManagedAgentsAgentToolset20260401Params
     include BetaManagedAgentsAgentToolParams
+
     FIELDS = {
       type: 'type',
       default_config: 'default_config',

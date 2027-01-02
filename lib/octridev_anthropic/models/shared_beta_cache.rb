@@ -47,7 +47,7 @@ module OctridevAnthropic
   module BetaCacheControlEphemeralTtl
     V_5_M = '5m'
     V_1_H = '1h'
-    VALUES = ['5m', '1h'].freeze
+    VALUES = %w[5m 1h].freeze
     def self.from_value(value)
       value
     end
@@ -73,8 +73,7 @@ module OctridevAnthropic
       ephemeral5m_input_tokens: 'ephemeral_5m_input_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[ephemeral1h_input_tokens ephemeral5m_input_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of input tokens used to create the 1 hour cache
@@ -104,6 +103,7 @@ module OctridevAnthropic
 
   class BetaCacheMissMessagesChanged
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       cache_missed_input_tokens: 'cache_missed_input_tokens',
       type: 'type'
@@ -155,6 +155,7 @@ module OctridevAnthropic
 
   class BetaCacheMissModelChanged
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       cache_missed_input_tokens: 'cache_missed_input_tokens',
       type: 'type'
@@ -206,6 +207,7 @@ module OctridevAnthropic
 
   class BetaCacheMissPreviousMessageNotFound
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -253,6 +255,7 @@ module OctridevAnthropic
 
   class BetaCacheMissSystemChanged
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       cache_missed_input_tokens: 'cache_missed_input_tokens',
       type: 'type'
@@ -304,6 +307,7 @@ module OctridevAnthropic
 
   class BetaCacheMissToolsChanged
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       cache_missed_input_tokens: 'cache_missed_input_tokens',
       type: 'type'
@@ -355,6 +359,7 @@ module OctridevAnthropic
 
   class BetaCacheMissUnavailable
     include BetaDiagnosticsCacheMissReason
+
     FIELDS = {
       type: 'type'
     }.freeze

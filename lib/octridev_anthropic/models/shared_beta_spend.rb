@@ -79,7 +79,7 @@ module OctridevAnthropic
     DAILY = 'daily'
     MONTHLY = 'monthly'
     WEEKLY = 'weekly'
-    VALUES = ['daily', 'monthly', 'weekly'].freeze
+    VALUES = %w[daily monthly weekly].freeze
     def self.from_value(value)
       value
     end
@@ -162,7 +162,7 @@ module OctridevAnthropic
     DAILY = 'daily'
     MONTHLY = 'monthly'
     WEEKLY = 'weekly'
-    VALUES = ['daily', 'monthly', 'weekly'].freeze
+    VALUES = %w[daily monthly weekly].freeze
     def self.from_value(value)
       value
     end
@@ -172,7 +172,7 @@ module OctridevAnthropic
     APPROVED = 'approved'
     DENIED = 'denied'
     PENDING = 'pending'
-    VALUES = ['approved', 'denied', 'pending'].freeze
+    VALUES = %w[approved denied pending].freeze
     def self.from_value(value)
       value
     end
@@ -200,6 +200,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -224,6 +225,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -315,7 +317,7 @@ module OctridevAnthropic
     DAILY = 'daily'
     MONTHLY = 'monthly'
     WEEKLY = 'weekly'
-    VALUES = ['daily', 'monthly', 'weekly'].freeze
+    VALUES = %w[daily monthly weekly].freeze
     def self.from_value(value)
       value
     end
@@ -332,6 +334,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

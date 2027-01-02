@@ -60,7 +60,7 @@ module OctridevAnthropic
     ACTIVE = 'active'
     STOPPING = 'stopping'
     STOPPED = 'stopped'
-    VALUES = ['queued', 'starting', 'active', 'stopping', 'stopped'].freeze
+    VALUES = %w[queued starting active stopping stopped].freeze
     def self.from_value(value)
       value
     end

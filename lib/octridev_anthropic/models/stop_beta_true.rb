@@ -10,8 +10,7 @@ module OctridevAnthropic
       force: 'force'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] If true, immediately stop work without graceful shutdown

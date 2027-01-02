@@ -54,6 +54,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -74,8 +75,7 @@ module OctridevAnthropic
       previous_message_id: 'previous_message_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[previous_message_id].freeze
 
     # @return [String] The `id` (`msg_...`) from this client's previous

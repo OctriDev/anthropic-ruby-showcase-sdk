@@ -8,6 +8,7 @@ module OctridevAnthropic
     include BetaInputContentBlock
     include BetaContentBlockSourceContentItem
     include BetaRequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       citations: 'citations',
@@ -73,6 +74,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -88,6 +90,7 @@ module OctridevAnthropic
 
   class BetaRequestTextEditorCodeExecutionCreateResultBlock
     include BetaRequestTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       is_file_update: 'is_file_update',
       type: 'type'
@@ -136,6 +139,7 @@ module OctridevAnthropic
 
   class BetaRequestTextEditorCodeExecutionStrReplaceResultBlock
     include BetaRequestTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       lines: 'lines',
       new_lines: 'new_lines',
@@ -189,6 +193,7 @@ module OctridevAnthropic
 
   class BetaRequestTextEditorCodeExecutionToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -257,6 +262,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -272,6 +278,7 @@ module OctridevAnthropic
 
   class BetaRequestTextEditorCodeExecutionToolResultError
     include BetaRequestTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -325,6 +332,7 @@ module OctridevAnthropic
 
   class BetaRequestTextEditorCodeExecutionViewResultBlock
     include BetaRequestTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       file_type: 'file_type',
@@ -369,7 +377,7 @@ module OctridevAnthropic
     TEXT = 'text'
     IMAGE = 'image'
     PDF = 'pdf'
-    VALUES = ['text', 'image', 'pdf'].freeze
+    VALUES = %w[text image pdf].freeze
     def self.from_value(value)
       value
     end

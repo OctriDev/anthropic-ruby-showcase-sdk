@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaWebhookSessionArchivedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -58,6 +59,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionBudgetReachedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -110,6 +112,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -162,6 +165,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionDeletedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -214,6 +218,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionIdledEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -266,6 +271,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionOutcomeEvaluationEndedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -318,6 +324,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionPendingEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -370,6 +377,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionRequiresActionEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -422,6 +430,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionRunningEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -474,6 +483,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionStatusIdledEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -526,6 +536,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionStatusRescheduledEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -578,6 +589,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionStatusRunStartedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -630,6 +642,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionStatusTerminatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -682,6 +695,7 @@ module OctridevAnthropic
 
   class BetaWebhookSessionThreadCreatedEventData
     include BetaWebhookEventData
+
     FIELDS = {
       type: 'type',
       id: 'id',

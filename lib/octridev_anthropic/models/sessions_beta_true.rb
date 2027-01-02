@@ -9,6 +9,7 @@ module OctridevAnthropic
   # unchanged.
   class BetaManagedAgentsAgentWithOverridesParams
     include BetaManagedAgentsCreateSessionAgentUnionParams
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -101,6 +102,7 @@ module OctridevAnthropic
   module BetaManagedAgentsCreateSessionAgentUnionParams
     def self.from_hash(hash)
       return hash if hash.is_a?(::String)
+
       SdkModel.closest([BetaManagedAgentsAgentParams, BetaManagedAgentsAgentWithOverridesParams], hash)
     end
   end
@@ -184,6 +186,7 @@ module OctridevAnthropic
   # Paginated list of sessions.
   class BetaManagedAgentsListSessions
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page',
@@ -236,6 +239,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

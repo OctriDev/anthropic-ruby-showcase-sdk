@@ -12,6 +12,7 @@ module OctridevAnthropic
   # changed via update.
   class BetaManagedAgentsMemory
     include BetaManagedAgentsMemoryListItem
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -112,6 +113,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsMemoryPathConflictError
     include BetaManagedAgentsError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -162,6 +164,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsMemoryPreconditionFailedError
     include BetaManagedAgentsError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -216,6 +219,7 @@ module OctridevAnthropic
     include BetaManagedAgentsCreateMemoryStoreResponse
     include BetaManagedAgentsGetMemoryStoreResponse
     include BetaManagedAgentsUpdateMemoryStoreResponse
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -305,6 +309,7 @@ module OctridevAnthropic
   # A memory store referenced by the deployment is archived.
   class BetaManagedAgentsMemoryStoreArchivedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -353,6 +358,7 @@ module OctridevAnthropic
   # A memory store referenced by the deployment is archived.
   class BetaManagedAgentsMemoryStoreArchivedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -406,6 +412,7 @@ module OctridevAnthropic
     include BetaManagedAgentsGetSessionResource
     include BetaManagedAgentsSessionResource
     include BetaManagedAgentsUpdateSessionResource
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id',
@@ -485,6 +492,7 @@ module OctridevAnthropic
   # A memory store attached to each session created from this deployment.
   class BetaManagedAgentsMemoryStoreResourceConfig
     include BetaManagedAgentsSessionResourceConfig
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id',
@@ -550,6 +558,7 @@ module OctridevAnthropic
   # Parameters for attaching a memory store to an agent session.
   class BetaManagedAgentsMemoryStoreResourceParam
     include BetaManagedAgentsSessionResourceParams
+
     FIELDS = {
       type: 'type',
       memory_store_id: 'memory_store_id',

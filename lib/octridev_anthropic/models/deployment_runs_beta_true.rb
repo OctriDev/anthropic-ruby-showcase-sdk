@@ -8,6 +8,7 @@ module OctridevAnthropic
   # recent first).
   class BetaManagedAgentsListDeploymentRunsData
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -51,7 +52,7 @@ module OctridevAnthropic
   module BetaManagedAgentsTriggerType
     SCHEDULE = 'schedule'
     MANUAL = 'manual'
-    VALUES = ['schedule', 'manual'].freeze
+    VALUES = %w[schedule manual].freeze
     def self.from_value(value)
       value
     end

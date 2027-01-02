@@ -128,7 +128,7 @@ module OctridevAnthropic
   module ContainerSkillType
     ANTHROPIC = 'anthropic'
     CUSTOM = 'custom'
-    VALUES = ['anthropic', 'custom'].freeze
+    VALUES = %w[anthropic custom].freeze
     def self.from_value(value)
       value
     end

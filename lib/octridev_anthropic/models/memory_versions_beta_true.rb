@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Response payload for List memory versions.
   class BetaManagedAgentsListMemoryVersionsResult
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaFileListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

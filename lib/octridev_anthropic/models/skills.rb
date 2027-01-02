@@ -58,8 +58,7 @@ module OctridevAnthropic
       display_name: 'display_name'
     }.freeze
     REQUIRED_FIELDS = %i[files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[display_name].freeze
 
     # @return [Array_of_String] Files to upload for the skill. All files must be
@@ -140,6 +139,7 @@ module OctridevAnthropic
 
   class ListSkillsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -299,7 +299,7 @@ module OctridevAnthropic
     ANTHROPIC = 'anthropic'
     ANTHROPIC_EXAMPLE = 'anthropic_example'
     PLUGIN = 'plugin'
-    VALUES = ['custom', 'anthropic', 'anthropic_example', 'plugin'].freeze
+    VALUES = %w[custom anthropic anthropic_example plugin].freeze
     def self.from_value(value)
       value
     end

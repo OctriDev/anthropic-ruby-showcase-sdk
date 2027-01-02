@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaResponseMCPToolResultBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       is_error: 'is_error',
@@ -58,6 +59,7 @@ module OctridevAnthropic
   class BetaResponseMCPToolUseBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       id: 'id',
       input: 'input',

@@ -123,7 +123,7 @@ module OctridevAnthropic
   module BetaSkillParamsType
     ANTHROPIC = 'anthropic'
     CUSTOM = 'custom'
-    VALUES = ['anthropic', 'custom'].freeze
+    VALUES = %w[anthropic custom].freeze
     def self.from_value(value)
       value
     end
@@ -171,7 +171,7 @@ module OctridevAnthropic
     ANTHROPIC = 'anthropic'
     ANTHROPIC_EXAMPLE = 'anthropic_example'
     PLUGIN = 'plugin'
-    VALUES = ['custom', 'anthropic', 'anthropic_example', 'plugin'].freeze
+    VALUES = %w[custom anthropic anthropic_example plugin].freeze
     def self.from_value(value)
       value
     end

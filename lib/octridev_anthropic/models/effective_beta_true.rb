@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaListEffectiveSpendLimitsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -47,7 +48,7 @@ module OctridevAnthropic
     DAILY = 'daily'
     MONTHLY = 'monthly'
     WEEKLY = 'weekly'
-    VALUES = ['daily', 'monthly', 'weekly'].freeze
+    VALUES = %w[daily monthly weekly].freeze
     def self.from_value(value)
       value
     end

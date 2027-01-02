@@ -102,7 +102,7 @@ module OctridevAnthropic
     ARCHIVED = 'archived'
     EXPIRED = 'expired'
     INACTIVE = 'inactive'
-    VALUES = ['active', 'archived', 'expired', 'inactive'].freeze
+    VALUES = %w[active archived expired inactive].freeze
     def self.from_value(value)
       value
     end
@@ -120,6 +120,7 @@ module OctridevAnthropic
 
   class BetaApiKeyOrganizationScope
     include BetaApiKeyScope
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -176,6 +177,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -197,6 +199,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -212,6 +215,7 @@ module OctridevAnthropic
 
   class BetaApiKeyServiceAccountActor
     include BetaApiKeyPrincipal
+
     FIELDS = {
       service_account_id: 'service_account_id',
       type: 'type'
@@ -264,6 +268,7 @@ module OctridevAnthropic
 
   class BetaApiKeyUserActor
     include BetaApiKeyPrincipal
+
     FIELDS = {
       type: 'type',
       user_id: 'user_id'
@@ -312,6 +317,7 @@ module OctridevAnthropic
 
   class BetaApiKeyWorkspaceScope
     include BetaApiKeyScope
+
     FIELDS = {
       type: 'type',
       workspace_id: 'workspace_id'

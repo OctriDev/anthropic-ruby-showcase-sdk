@@ -9,8 +9,7 @@ module OctridevAnthropic
       name: 'name'
     }.freeze
     REQUIRED_FIELDS = %i[name].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Name of the RBAC Group. Not uniqueness-enforced.
@@ -36,6 +35,7 @@ module OctridevAnthropic
 
   class BetaRbacGroupList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',

@@ -169,9 +169,11 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             next_cursor = SdkClient.page_value(page, :next_page)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -200,10 +202,12 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :next_page)
             has_more = !next_cursor.nil?
             y << ListBetaVaultsPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

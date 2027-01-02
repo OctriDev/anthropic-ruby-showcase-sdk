@@ -7,6 +7,7 @@ module OctridevAnthropic
   class ResponseTextBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       citations: 'citations',
       text: 'text',
@@ -70,6 +71,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -85,6 +87,7 @@ module OctridevAnthropic
 
   class ResponseTextEditorCodeExecutionCreateResultBlock
     include ResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       is_file_update: 'is_file_update',
       type: 'type'
@@ -133,6 +136,7 @@ module OctridevAnthropic
 
   class ResponseTextEditorCodeExecutionStrReplaceResultBlock
     include ResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       lines: 'lines',
       new_lines: 'new_lines',
@@ -186,6 +190,7 @@ module OctridevAnthropic
   class ResponseTextEditorCodeExecutionToolResultBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       tool_use_id: 'tool_use_id',
@@ -246,6 +251,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -261,6 +267,7 @@ module OctridevAnthropic
 
   class ResponseTextEditorCodeExecutionToolResultError
     include ResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -313,6 +320,7 @@ module OctridevAnthropic
 
   class ResponseTextEditorCodeExecutionViewResultBlock
     include ResponseTextEditorCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       file_type: 'file_type',
@@ -356,7 +364,7 @@ module OctridevAnthropic
     TEXT = 'text'
     IMAGE = 'image'
     PDF = 'pdf'
-    VALUES = ['text', 'image', 'pdf'].freeze
+    VALUES = %w[text image pdf].freeze
     def self.from_value(value)
       value
     end

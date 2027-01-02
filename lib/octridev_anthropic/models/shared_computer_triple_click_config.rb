@@ -11,8 +11,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -49,8 +48,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -87,8 +85,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same
@@ -125,8 +122,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[defer_loading enabled].freeze
 
     # @return [Boolean] Defer loading for this member. Must resolve to the same

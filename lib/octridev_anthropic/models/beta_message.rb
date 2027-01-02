@@ -55,6 +55,7 @@ module OctridevAnthropic
 
   class BetaMessageDeltaEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       context_management: 'context_management',
       delta: 'delta',
@@ -218,6 +219,7 @@ module OctridevAnthropic
 
   class BetaMessageStartEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -265,6 +267,7 @@ module OctridevAnthropic
 
   class BetaMessageStopEvent
     include BetaMessageStreamEvent
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -318,6 +321,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class ThinkingContentBlockDelta
     include ContentBlockDeltaEventDelta
+
     FIELDS = {
       thinking: 'thinking',
       type: 'type'

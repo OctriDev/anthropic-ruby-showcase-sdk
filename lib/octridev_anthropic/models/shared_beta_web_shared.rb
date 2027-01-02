@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaWebFetchTool20250910
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -120,6 +121,7 @@ module OctridevAnthropic
   class BetaWebFetchTool20260209
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -234,6 +236,7 @@ module OctridevAnthropic
   class BetaWebFetchTool20260309
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -352,6 +355,7 @@ module OctridevAnthropic
   class BetaWebFetchTool20260318
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -468,7 +472,7 @@ module OctridevAnthropic
   module BetaWebFetchTool20260318ResponseInclusion
     FULL = 'full'
     EXCLUDED = 'excluded'
-    VALUES = ['full', 'excluded'].freeze
+    VALUES = %w[full excluded].freeze
     def self.from_value(value)
       value
     end
@@ -498,10 +502,10 @@ module OctridevAnthropic
     TOO_MANY_REQUESTS = 'too_many_requests'
     MAX_USES_EXCEEDED = 'max_uses_exceeded'
     UNAVAILABLE = 'unavailable'
-    VALUES = [
-      'invalid_tool_input', 'url_too_long', 'url_not_allowed', 'url_not_in_prior_context',
-      'url_not_accessible', 'unsupported_content_type', 'too_many_requests', 'max_uses_exceeded',
-      'unavailable'
+    VALUES = %w[
+      invalid_tool_input url_too_long url_not_allowed url_not_in_prior_context
+      url_not_accessible unsupported_content_type too_many_requests max_uses_exceeded
+      unavailable
     ].freeze
     def self.from_value(value)
       value
@@ -511,6 +515,7 @@ module OctridevAnthropic
   class BetaWebSearchTool20250305
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',
@@ -619,6 +624,7 @@ module OctridevAnthropic
   class BetaWebSearchTool20260209
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       allowed_domains: 'allowed_domains',

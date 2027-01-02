@@ -13,7 +13,7 @@ module OctridevAnthropic
     GREP = 'grep'
     WEB_FETCH = 'web_fetch'
     WEB_SEARCH = 'web_search'
-    VALUES = ['bash', 'edit', 'read', 'write', 'glob', 'grep', 'web_fetch', 'web_search'].freeze
+    VALUES = %w[bash edit read write glob grep web_fetch web_search].freeze
     def self.from_value(value)
       value
     end
@@ -29,8 +29,7 @@ module OctridevAnthropic
       timeout_ms: 'timeout_ms'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Shell command to execute. Omit only when `restart` is true.
@@ -71,8 +70,7 @@ module OctridevAnthropic
       replace_all: 'replace_all'
     }.freeze
     REQUIRED_FIELDS = %i[file_path old_string new_string].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Path of the file to edit.
@@ -111,8 +109,7 @@ module OctridevAnthropic
       path: 'path'
     }.freeze
     REQUIRED_FIELDS = %i[pattern].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Doublestar glob pattern (e.g. `**/*.go`). Absolute patterns
@@ -148,8 +145,7 @@ module OctridevAnthropic
       path: 'path'
     }.freeze
     REQUIRED_FIELDS = %i[pattern].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Regular expression to search for.
@@ -184,8 +180,7 @@ module OctridevAnthropic
       view_range: 'view_range'
     }.freeze
     REQUIRED_FIELDS = %i[file_path].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Path of the file to read.
@@ -221,8 +216,7 @@ module OctridevAnthropic
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = %i[file_path content].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] Path of the file to write.

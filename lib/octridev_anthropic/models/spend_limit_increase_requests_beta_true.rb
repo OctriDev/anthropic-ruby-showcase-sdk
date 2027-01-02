@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaSpendLimitIncreaseRequestListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -47,7 +48,7 @@ module OctridevAnthropic
     APPROVED = 'approved'
     DENIED = 'denied'
     PENDING = 'pending'
-    VALUES = ['approved', 'denied', 'pending'].freeze
+    VALUES = %w[approved denied pending].freeze
     def self.from_value(value)
       value
     end

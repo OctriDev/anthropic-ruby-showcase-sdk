@@ -61,8 +61,7 @@ module OctridevAnthropic
       files: 'files'
     }.freeze
     REQUIRED_FIELDS = %i[files].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Array_of_String] Files to upload for the skill. All files must be
@@ -138,6 +137,7 @@ module OctridevAnthropic
 
   class ListSkillVersionsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

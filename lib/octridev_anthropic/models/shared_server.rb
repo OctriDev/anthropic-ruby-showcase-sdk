@@ -14,6 +14,7 @@ module OctridevAnthropic
     include RequestServerToolUseBlockCaller
     include RequestWebSearchToolResultBlockCaller
     include RequestWebFetchToolResultBlockCaller
+
     FIELDS = {
       tool_id: 'tool_id',
       type: 'type'
@@ -65,6 +66,7 @@ module OctridevAnthropic
     include RequestServerToolUseBlockCaller
     include RequestWebSearchToolResultBlockCaller
     include RequestWebFetchToolResultBlockCaller
+
     FIELDS = {
       tool_id: 'tool_id',
       type: 'type'
@@ -117,8 +119,7 @@ module OctridevAnthropic
       web_search_requests: 'web_search_requests'
     }.freeze
     REQUIRED_FIELDS = %i[web_fetch_requests web_search_requests].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of web fetch tool requests.

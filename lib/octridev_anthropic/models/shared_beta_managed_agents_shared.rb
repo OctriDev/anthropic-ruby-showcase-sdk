@@ -14,6 +14,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -33,6 +34,7 @@ module OctridevAnthropic
     include BetaManagedAgentsMultiagentRosterEntry
     include BetaManagedAgentsSessionRosterEntry
     include BetaManagedAgentsSessionThreadAgentEntry
+
     FIELDS = {
       type: 'type',
       model: 'model'
@@ -86,6 +88,7 @@ module OctridevAnthropic
   # `anthropic.advisor`.
   class BetaManagedAgentsAdvisorParams
     include BetaManagedAgentsMultiagentRosterEntryParams
+
     FIELDS = {
       type: 'type',
       model: 'model'
@@ -234,6 +237,7 @@ module OctridevAnthropic
   # The deployment's agent was archived.
   class BetaManagedAgentsAgentArchivedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -282,6 +286,7 @@ module OctridevAnthropic
   # The deployment's agent was archived.
   class BetaManagedAgentsAgentArchivedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -336,6 +341,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -409,7 +415,7 @@ module OctridevAnthropic
     ALLOW = 'allow'
     ASK = 'ask'
     DENY = 'deny'
-    VALUES = ['allow', 'ask', 'deny'].freeze
+    VALUES = %w[allow ask deny].freeze
     def self.from_value(value)
       value
     end
@@ -420,6 +426,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -493,6 +500,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -575,6 +583,7 @@ module OctridevAnthropic
   module BetaManagedAgentsAgentMessageContentBlock
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'text' => BetaManagedAgentsTextBlock, 'redacted' => BetaManagedAgentsRedactedBlock }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -594,6 +603,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -661,6 +671,7 @@ module OctridevAnthropic
     include BetaManagedAgentsAgentUnionParams
     include BetaManagedAgentsCreateSessionAgentUnionParams
     include BetaManagedAgentsMultiagentRosterEntryParams
+
     FIELDS = {
       type: 'type',
       id: 'id',

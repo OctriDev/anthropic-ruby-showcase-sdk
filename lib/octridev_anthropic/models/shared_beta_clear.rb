@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaClearThinking20251015
     include BetaContextManagementConfigEditsItem
+
     FIELDS = {
       keep: 'keep',
       type: 'type'
@@ -71,6 +72,7 @@ module OctridevAnthropic
 
   class BetaClearToolUses20250919
     include BetaContextManagementConfigEditsItem
+
     FIELDS = {
       clear_at_least: 'clear_at_least',
       clear_tool_inputs: 'clear_tool_inputs',
@@ -148,6 +150,7 @@ module OctridevAnthropic
   module BetaClearToolUses20250919Trigger
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'input_tokens' => BetaInputTokensTrigger, 'tool_uses' => BetaToolUsesTrigger }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

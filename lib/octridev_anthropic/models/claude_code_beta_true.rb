@@ -10,8 +10,7 @@ module OctridevAnthropic
       rejected: 'rejected'
     }.freeze
     REQUIRED_FIELDS = %i[accepted rejected].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of tool action proposals that the user accepted.
@@ -39,6 +38,7 @@ module OctridevAnthropic
 
   class BetaClaudeCodeApiActor
     include BetaClaudeCodeUsageReportItemActor
+
     FIELDS = {
       api_key_name: 'api_key_name',
       type: 'type'
@@ -176,6 +176,7 @@ module OctridevAnthropic
   module BetaClaudeCodeUsageReportItemActor
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'api_actor' => BetaClaudeCodeApiActor, 'user_actor' => BetaClaudeCodeUserActor }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -192,6 +193,7 @@ module OctridevAnthropic
 
   class BetaClaudeCodeUserActor
     include BetaClaudeCodeUsageReportItemActor
+
     FIELDS = {
       email_address: 'email_address',
       type: 'type'
@@ -294,7 +296,7 @@ module OctridevAnthropic
   module BetaCustomerType
     API = 'api'
     SUBSCRIPTION = 'subscription'
-    VALUES = ['api', 'subscription'].freeze
+    VALUES = %w[api subscription].freeze
     def self.from_value(value)
       value
     end
@@ -306,8 +308,7 @@ module OctridevAnthropic
       currency: 'currency'
     }.freeze
     REQUIRED_FIELDS = %i[amount currency].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Estimated cost amount in minor currency units (e.g., cents
@@ -336,6 +337,7 @@ module OctridevAnthropic
 
   class BetaGetClaudeCodeUsageReportResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',
@@ -388,8 +390,7 @@ module OctridevAnthropic
       removed: 'removed'
     }.freeze
     REQUIRED_FIELDS = %i[added removed].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Total number of lines of code added across all files by
@@ -462,7 +463,7 @@ module OctridevAnthropic
   module BetaSubscriptionType
     ENTERPRISE = 'enterprise'
     TEAM = 'team'
-    VALUES = ['enterprise', 'team'].freeze
+    VALUES = %w[enterprise team].freeze
     def self.from_value(value)
       value
     end
@@ -476,8 +477,7 @@ module OctridevAnthropic
       output: 'output'
     }.freeze
     REQUIRED_FIELDS = %i[cache_creation cache_read input output].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of cache creation tokens consumed by this model.

@@ -80,6 +80,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -96,6 +97,7 @@ module OctridevAnthropic
   # Plain text document content.
   class BetaManagedAgentsPlainTextDocumentSource
     include BetaManagedAgentsDocumentSource
+
     FIELDS = {
       type: 'type',
       media_type: 'media_type',
@@ -162,6 +164,7 @@ module OctridevAnthropic
   # Configuration for the read tool.
   class BetaManagedAgentsReadToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -236,6 +239,7 @@ module OctridevAnthropic
   # Configuration override for the read tool.
   class BetaManagedAgentsReadToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -317,6 +321,7 @@ module OctridevAnthropic
   class BetaManagedAgentsRedactedBlock
     include BetaManagedAgentsAgentMessageContentBlock
     include BetaManagedAgentsUserContentBlock
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -370,6 +375,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -392,6 +398,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -409,6 +416,7 @@ module OctridevAnthropic
   # idle. Client may send a new prompt.
   class BetaManagedAgentsRetryStatusExhausted
     include BetaManagedAgentsRetryStatus
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -459,6 +467,7 @@ module OctridevAnthropic
   # budget runs out.
   class BetaManagedAgentsRetryStatusRetrying
     include BetaManagedAgentsRetryStatus
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -508,6 +517,7 @@ module OctridevAnthropic
   # state.
   class BetaManagedAgentsRetryStatusTerminal
     include BetaManagedAgentsRetryStatus
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -556,6 +566,7 @@ module OctridevAnthropic
   module BetaManagedAgentsRubric
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'file' => BetaManagedAgentsFileRubric, 'text' => BetaManagedAgentsTextRubric }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -578,6 +589,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -613,6 +625,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -629,6 +642,7 @@ module OctridevAnthropic
   module BetaManagedAgentsSchedule
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'cron' => BetaManagedAgentsCronSchedule }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -646,6 +660,7 @@ module OctridevAnthropic
   module BetaManagedAgentsScheduleParams
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'cron' => BetaManagedAgentsCronScheduleParams }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -663,6 +678,7 @@ module OctridevAnthropic
   # The run was fired by the deployment's cron schedule.
   class BetaManagedAgentsScheduleTriggerContext
     include BetaManagedAgentsTriggerContext
+
     FIELDS = {
       type: 'type',
       scheduled_at: 'scheduled_at'

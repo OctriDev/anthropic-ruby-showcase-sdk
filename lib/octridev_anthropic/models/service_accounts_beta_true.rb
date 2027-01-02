@@ -49,7 +49,7 @@ module OctridevAnthropic
   module BetaServiceAccountCreateParamsOrganizationRole
     ADMIN = 'admin'
     DEVELOPER = 'developer'
-    VALUES = ['admin', 'developer'].freeze
+    VALUES = %w[admin developer].freeze
     def self.from_value(value)
       value
     end
@@ -57,6 +57,7 @@ module OctridevAnthropic
 
   class BetaServiceAccountListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'

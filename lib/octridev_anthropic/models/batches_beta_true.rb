@@ -40,6 +40,7 @@ module OctridevAnthropic
 
   class BetaListResponseMessageBatch
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

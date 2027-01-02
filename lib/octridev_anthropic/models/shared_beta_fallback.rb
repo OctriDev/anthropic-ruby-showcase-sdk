@@ -69,6 +69,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -85,6 +86,7 @@ module OctridevAnthropic
   # No reprice was applied; ``reason`` says why.
   class BetaFallbackCreditNotApplied
     include BetaFallbackCreditUsageStatus
+
     FIELDS = {
       reason: 'reason',
       remove_to_redeem: 'remove_to_redeem',
@@ -146,10 +148,10 @@ module OctridevAnthropic
     WRONG_ORGANIZATION = 'wrong_organization'
     WRONG_PLATFORM = 'wrong_platform'
     WRONG_WORKSPACE = 'wrong_workspace'
-    VALUES = [
-      'body_mismatch', 'continuation_excluded', 'continuation_only', 'expired', 'invalid_target_model',
-      'not_enabled', 'reprice_unavailable', 'temporarily_unavailable', 'variant_fields_present',
-      'wrong_organization', 'wrong_platform', 'wrong_workspace'
+    VALUES = %w[
+      body_mismatch continuation_excluded continuation_only expired invalid_target_model
+      not_enabled reprice_unavailable temporarily_unavailable variant_fields_present
+      wrong_organization wrong_platform wrong_workspace
     ].freeze
     def self.from_value(value)
       value
@@ -174,6 +176,7 @@ module OctridevAnthropic
   # on the retry model all along.
   class BetaFallbackCreditRedeemed
     include BetaFallbackCreditUsageStatus
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -270,7 +273,7 @@ module OctridevAnthropic
   module BetaFallbackCreditTokenParamMode
     STRICT = 'strict'
     BEST_EFFORT = 'best_effort'
-    VALUES = ['strict', 'best_effort'].freeze
+    VALUES = %w[strict best_effort].freeze
     def self.from_value(value)
       value
     end
@@ -323,6 +326,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -343,6 +347,7 @@ module OctridevAnthropic
   # entry in `usage.iterations`.
   class BetaFallbackMessageIterationUsage
     include BetaUsageIterationsItem
+
     FIELDS = {
       cache_creation: 'cache_creation',
       cache_creation_input_tokens: 'cache_creation_input_tokens',

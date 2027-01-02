@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Token endpoint uses HTTP Basic authentication with client credentials.
   class BetaManagedAgentsTokenEndpointAuthBasicResponse
     include BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -55,6 +56,7 @@ module OctridevAnthropic
   # Token endpoint requires no client authentication.
   class BetaManagedAgentsTokenEndpointAuthNoneResponse
     include BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -103,6 +105,7 @@ module OctridevAnthropic
   # Token endpoint uses POST body authentication with client credentials.
   class BetaManagedAgentsTokenEndpointAuthPostResponse
     include BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -158,6 +161,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -179,6 +183,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -196,6 +201,7 @@ module OctridevAnthropic
   # matches a run whose `error.type` is `unknown_error`.
   class BetaManagedAgentsUnknownDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -246,6 +252,7 @@ module OctridevAnthropic
   # `retry_status` and `message` alone.
   class BetaManagedAgentsUnknownError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -304,6 +311,7 @@ module OctridevAnthropic
   # clients that do not recognize a new error type can match on message alone.
   class BetaManagedAgentsUnknownRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -357,6 +365,7 @@ module OctridevAnthropic
   # where the secret can reach.
   class BetaManagedAgentsUnrestrictedCredentialNetworkingParams
     include BetaManagedAgentsCredentialNetworkingParams
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -406,6 +415,7 @@ module OctridevAnthropic
   # policy permits egress to.
   class BetaManagedAgentsUnrestrictedCredentialNetworkingResponse
     include BetaManagedAgentsCredentialNetworkingResponse
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -454,6 +464,7 @@ module OctridevAnthropic
   # Document referenced by URL.
   class BetaManagedAgentsURLDocumentSource
     include BetaManagedAgentsDocumentSource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -505,6 +516,7 @@ module OctridevAnthropic
   # Image referenced by URL.
   class BetaManagedAgentsURLImageSource
     include BetaManagedAgentsImageSource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -556,6 +568,7 @@ module OctridevAnthropic
   # URL-based MCP server connection.
   class BetaManagedAgentsURLMCPServerParams
     include BetaManagedAgentsMCPServerParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -611,6 +624,7 @@ module OctridevAnthropic
   # Attribution for a write made by a human user through the Anthropic Console.
   class BetaManagedAgentsUserActor
     include BetaManagedAgentsActor
+
     FIELDS = {
       type: 'type',
       user_id: 'user_id'
@@ -670,6 +684,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Mount a GitHub repository into the session's container.
   class BetaManagedAgentsGitHubRepositoryResourceParams
     include BetaManagedAgentsSessionResourceParams
+
     FIELDS = {
       type: 'type',
       url: 'url',
@@ -73,6 +74,7 @@ module OctridevAnthropic
   # Configuration for the glob tool.
   class BetaManagedAgentsGlobToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -147,6 +149,7 @@ module OctridevAnthropic
   # Configuration override for the glob tool.
   class BetaManagedAgentsGlobToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -227,6 +230,7 @@ module OctridevAnthropic
   # Configuration for the grep tool.
   class BetaManagedAgentsGrepToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -301,6 +305,7 @@ module OctridevAnthropic
   # Configuration override for the grep tool.
   class BetaManagedAgentsGrepToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -382,6 +387,7 @@ module OctridevAnthropic
   class BetaManagedAgentsImageBlock
     include BetaManagedAgentsToolResultContentBlock
     include BetaManagedAgentsUserContentBlock
+
     FIELDS = {
       type: 'type',
       source: 'source'
@@ -442,6 +448,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -462,8 +469,7 @@ module OctridevAnthropic
       body: 'body'
     }.freeze
     REQUIRED_FIELDS = %i[header body].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether the placeholder is substituted in request header
@@ -494,6 +500,7 @@ module OctridevAnthropic
   # Substitute the secret only on requests to the listed hosts.
   class BetaManagedAgentsLimitedCredentialNetworkingParams
     include BetaManagedAgentsCredentialNetworkingParams
+
     FIELDS = {
       type: 'type',
       allowed_hosts: 'allowed_hosts'
@@ -548,6 +555,7 @@ module OctridevAnthropic
   # The secret is substituted only on requests to the listed hosts.
   class BetaManagedAgentsLimitedCredentialNetworkingResponse
     include BetaManagedAgentsCredentialNetworkingResponse
+
     FIELDS = {
       type: 'type',
       allowed_hosts: 'allowed_hosts'
@@ -601,7 +609,7 @@ module OctridevAnthropic
   module BetaManagedAgentsListOrder
     ASC = 'asc'
     DESC = 'desc'
-    VALUES = ['asc', 'desc'].freeze
+    VALUES = %w[asc desc].freeze
     def self.from_value(value)
       value
     end
@@ -610,6 +618,7 @@ module OctridevAnthropic
   # The caller invoked the pause endpoint on the deployment.
   class BetaManagedAgentsManualDeploymentPausedReason
     include BetaManagedAgentsDeploymentPausedReason
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -659,6 +668,7 @@ module OctridevAnthropic
   # deployment.
   class BetaManagedAgentsManualTriggerContext
     include BetaManagedAgentsTriggerContext
+
     FIELDS = {
       type: 'type'
     }.freeze

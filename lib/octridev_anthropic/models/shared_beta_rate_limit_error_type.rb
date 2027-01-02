@@ -26,8 +26,7 @@ module OctridevAnthropic
       subject_prefix: 'subject_prefix'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[audience claims condition subject_prefix].freeze
 
     # @return [String] Exact match against the `aud` claim (any element if array).
@@ -71,6 +70,7 @@ module OctridevAnthropic
   class BetaScopedApiKeyActorSchema
     include BetaApproveSpendLimitIncreaseRequestResponseResolvedBy
     include BetaSpendLimitIncreaseRequestSchemaResolvedBy
+
     FIELDS = {
       scoped_api_key_id: 'scoped_api_key_id',
       type: 'type'
@@ -120,6 +120,7 @@ module OctridevAnthropic
   class BetaSeatTierScope
     include BetaSpendLimitScope
     include BetaSpendSummarySource
+
     FIELDS = {
       seat_tier: 'seat_tier',
       type: 'type'
@@ -213,7 +214,7 @@ module OctridevAnthropic
   module BetaSpeed
     STANDARD = 'standard'
     FAST = 'fast'
-    VALUES = ['standard', 'fast'].freeze
+    VALUES = %w[standard fast].freeze
     def self.from_value(value)
       value
     end
@@ -228,9 +229,9 @@ module OctridevAnthropic
     COMPACTION = 'compaction'
     REFUSAL = 'refusal'
     MODEL_CONTEXT_WINDOW_EXCEEDED = 'model_context_window_exceeded'
-    VALUES = [
-      'end_turn', 'max_tokens', 'stop_sequence', 'tool_use', 'pause_turn', 'compaction', 'refusal',
-      'model_context_window_exceeded'
+    VALUES = %w[
+      end_turn max_tokens stop_sequence tool_use pause_turn compaction refusal
+      model_context_window_exceeded
     ].freeze
     def self.from_value(value)
       value
@@ -286,6 +287,7 @@ module OctridevAnthropic
   # terminal state or cancel it, then…
   class BetaTargetStoreHeldError
     include BetaDreamingError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -397,6 +399,7 @@ module OctridevAnthropic
 
   class BetaUnattachedAttachment
     include BetaExternalKeyAttachment
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -446,6 +449,7 @@ module OctridevAnthropic
   class BetaUnrestrictedNetwork
     include BetaCloudConfigNetworking
     include BetaCloudConfigParamsNetworking
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -494,6 +498,7 @@ module OctridevAnthropic
 
   class BetaURLImageSource
     include BetaRequestImageBlockSource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -538,6 +543,7 @@ module OctridevAnthropic
 
   class BetaURLPDFSource
     include BetaRequestDocumentBlockSource
+
     FIELDS = {
       type: 'type',
       url: 'url'

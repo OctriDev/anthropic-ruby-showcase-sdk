@@ -8,7 +8,7 @@ module OctridevAnthropic
     ACTIVE = 'active'
     ARCHIVED = 'archived'
     INACTIVE = 'inactive'
-    VALUES = ['active', 'archived', 'inactive'].freeze
+    VALUES = %w[active archived inactive].freeze
     def self.from_value(value)
       value
     end

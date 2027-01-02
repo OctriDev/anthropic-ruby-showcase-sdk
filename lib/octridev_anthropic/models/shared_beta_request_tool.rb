@@ -9,6 +9,7 @@ module OctridevAnthropic
   # the model from this point in the conversation onward.
   class BetaRequestToolAdditionBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       tool: 'tool',
@@ -75,6 +76,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -91,6 +93,7 @@ module OctridevAnthropic
   # Tool reference block that can be included in tool_result content.
   class BetaRequestToolReferenceBlock
     include BetaRequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       tool_name: 'tool_name',
@@ -150,6 +153,7 @@ module OctridevAnthropic
   # offered to the model from this point in the conversation onward.
   class BetaRequestToolRemovalBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       tool: 'tool',
@@ -216,6 +220,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -231,6 +236,7 @@ module OctridevAnthropic
 
   class BetaRequestToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -303,6 +309,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -318,6 +325,7 @@ module OctridevAnthropic
 
   class BetaRequestToolSearchToolResultBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       content: 'content',
@@ -384,6 +392,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -399,6 +408,7 @@ module OctridevAnthropic
 
   class BetaRequestToolSearchToolResultError
     include BetaRequestToolSearchToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       error_message: 'error_message',
@@ -452,6 +462,7 @@ module OctridevAnthropic
 
   class BetaRequestToolSearchToolSearchResultBlock
     include BetaRequestToolSearchToolResultBlockContent
+
     FIELDS = {
       tool_references: 'tool_references',
       type: 'type'
@@ -503,6 +514,7 @@ module OctridevAnthropic
 
   class BetaRequestToolUseBlock
     include BetaInputContentBlock
+
     FIELDS = {
       cache_control: 'cache_control',
       caller: 'caller',
@@ -576,6 +588,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

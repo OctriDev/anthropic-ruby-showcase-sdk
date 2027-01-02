@@ -47,7 +47,7 @@ module OctridevAnthropic
   module CacheControlEphemeralTtl
     V_5_M = '5m'
     V_1_H = '1h'
-    VALUES = ['5m', '1h'].freeze
+    VALUES = %w[5m 1h].freeze
     def self.from_value(value)
       value
     end
@@ -69,8 +69,7 @@ module OctridevAnthropic
       ephemeral5m_input_tokens: 'ephemeral_5m_input_tokens'
     }.freeze
     REQUIRED_FIELDS = %i[ephemeral1h_input_tokens ephemeral5m_input_tokens].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] The number of input tokens used to create the 1 hour cache

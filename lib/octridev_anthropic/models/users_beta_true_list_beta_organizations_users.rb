@@ -119,6 +119,7 @@ module OctridevAnthropic
   # Response for GET /v1/organizations/analytics/users.
   class BetaAnalyticsUsersResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -160,6 +161,7 @@ module OctridevAnthropic
 
   class BetaListResponseUser
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       first_id: 'first_id',

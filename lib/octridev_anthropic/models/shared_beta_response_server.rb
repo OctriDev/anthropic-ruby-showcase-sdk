@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaResponseServerToolUseBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       caller: 'caller',
       id: 'id',
@@ -57,9 +58,9 @@ module OctridevAnthropic
     TEXT_EDITOR_CODE_EXECUTION = 'text_editor_code_execution'
     TOOL_SEARCH_TOOL_REGEX = 'tool_search_tool_regex'
     TOOL_SEARCH_TOOL_BM25 = 'tool_search_tool_bm25'
-    VALUES = [
-      'advisor', 'web_search', 'web_fetch', 'code_execution', 'bash_code_execution',
-      'text_editor_code_execution', 'tool_search_tool_regex', 'tool_search_tool_bm25'
+    VALUES = %w[
+      advisor web_search web_fetch code_execution bash_code_execution
+      text_editor_code_execution tool_search_tool_regex tool_search_tool_bm25
     ].freeze
     def self.from_value(value)
       value
@@ -89,6 +90,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

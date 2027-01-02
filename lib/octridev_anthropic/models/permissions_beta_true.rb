@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaAllConnectorsPermissionResource
     include BetaRbacRolePermissionResource
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -55,6 +56,7 @@ module OctridevAnthropic
 
   class BetaConnectorPermissionResource
     include BetaRbacRolePermissionResource
+
     FIELDS = {
       connector_id: 'connector_id',
       type: 'type'
@@ -107,6 +109,7 @@ module OctridevAnthropic
 
   class BetaConnectorScopePermissionResource
     include BetaRbacRolePermissionResource
+
     FIELDS = {
       connector_id: 'connector_id',
       scope: 'scope',
@@ -167,6 +170,7 @@ module OctridevAnthropic
 
   class BetaConnectorToolPermissionResource
     include BetaRbacRolePermissionResource
+
     FIELDS = {
       connector_id: 'connector_id',
       tool_name: 'tool_name',
@@ -226,6 +230,7 @@ module OctridevAnthropic
 
   class BetaOrganizationPermissionResource
     include BetaRbacRolePermissionResource
+
     FIELDS = {
       organization_id: 'organization_id',
       type: 'type'
@@ -339,6 +344,7 @@ module OctridevAnthropic
 
   class BetaRbacRolePermissionList
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       has_more: 'has_more',
@@ -393,6 +399,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

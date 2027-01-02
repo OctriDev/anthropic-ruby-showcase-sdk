@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class Base64ImageSource
     include RequestImageBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',
@@ -70,6 +71,7 @@ module OctridevAnthropic
   class Base64PDFSource
     include ResponseDocumentBlockSource
     include RequestDocumentBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',

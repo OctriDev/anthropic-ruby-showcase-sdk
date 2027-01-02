@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Token usage for an advisor sub-inference iteration.
   class BetaAdvisorMessageIterationUsage
     include BetaUsageIterationsItem
+
     FIELDS = {
       cache_creation: 'cache_creation',
       cache_creation_input_tokens: 'cache_creation_input_tokens',
@@ -85,6 +86,7 @@ module OctridevAnthropic
   class BetaAdvisorTool20260301
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -208,9 +210,9 @@ module OctridevAnthropic
     UNAVAILABLE = 'unavailable'
     EXECUTION_TIME_EXCEEDED = 'execution_time_exceeded'
     MODEL_NOT_FOUND = 'model_not_found'
-    VALUES = [
-      'max_uses_exceeded', 'prompt_too_long', 'too_many_requests', 'overloaded', 'unavailable',
-      'execution_time_exceeded', 'model_not_found'
+    VALUES = %w[
+      max_uses_exceeded prompt_too_long too_many_requests overloaded unavailable
+      execution_time_exceeded model_not_found
     ].freeze
     def self.from_value(value)
       value

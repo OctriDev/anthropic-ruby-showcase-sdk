@@ -9,7 +9,7 @@ module OctridevAnthropic
     FAILED = 'failed'
     CONNECT_ERROR = 'connect_error'
     NO_REFRESH_TOKEN = 'no_refresh_token'
-    VALUES = ['succeeded', 'failed', 'connect_error', 'no_refresh_token'].freeze
+    VALUES = %w[succeeded failed connect_error no_refresh_token].freeze
     def self.from_value(value)
       value
     end
@@ -98,7 +98,7 @@ module OctridevAnthropic
     VALID = 'valid'
     INVALID = 'invalid'
     UNKNOWN = 'unknown'
-    VALUES = ['valid', 'invalid', 'unknown'].freeze
+    VALUES = %w[valid invalid unknown].freeze
     def self.from_value(value)
       value
     end
@@ -152,8 +152,7 @@ module OctridevAnthropic
       body_truncated: 'body_truncated'
     }.freeze
     REQUIRED_FIELDS = %i[status_code content_type body body_truncated].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] HTTP status code.

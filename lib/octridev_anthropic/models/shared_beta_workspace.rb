@@ -165,9 +165,9 @@ module OctridevAnthropic
     WORKSPACE_DEVELOPER = 'workspace_developer'
     WORKSPACE_RESTRICTED_DEVELOPER = 'workspace_restricted_developer'
     WORKSPACE_USER = 'workspace_user'
-    VALUES = [
-      'workspace_admin', 'workspace_billing', 'workspace_developer', 'workspace_restricted_developer',
-      'workspace_user'
+    VALUES = %w[
+      workspace_admin workspace_billing workspace_developer workspace_restricted_developer
+      workspace_user
     ].freeze
     def self.from_value(value)
       value

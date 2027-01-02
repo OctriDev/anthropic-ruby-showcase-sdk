@@ -8,6 +8,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -91,6 +92,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -174,6 +176,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -263,9 +266,9 @@ module OctridevAnthropic
     TOO_MANY_REQUESTS = 'too_many_requests'
     EXECUTION_TIME_EXCEEDED = 'execution_time_exceeded'
     FILE_NOT_FOUND = 'file_not_found'
-    VALUES = [
-      'invalid_tool_input', 'unavailable', 'too_many_requests', 'execution_time_exceeded',
-      'file_not_found'
+    VALUES = %w[
+      invalid_tool_input unavailable too_many_requests execution_time_exceeded
+      file_not_found
     ].freeze
     def self.from_value(value)
       value

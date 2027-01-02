@@ -8,6 +8,7 @@ module OctridevAnthropic
     include BetaExternalKeyProviderConfig
     include BetaExternalKeyCreateParamsProviderConfig
     include BetaExternalKeyUpdateParamsProviderConfig
+
     FIELDS = {
       key_name: 'key_name',
       type: 'type'
@@ -60,6 +61,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -151,6 +153,7 @@ module OctridevAnthropic
   module BetaIterationsUsage
     def self.from_hash(value)
       return nil if value.nil?
+
       value&.map { |item| ::OctridevAnthropic::BetaUsageIterationsItem.from_hash(item) }
     end
   end
@@ -161,6 +164,7 @@ module OctridevAnthropic
   class BetaMCPToolset
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       cache_control: 'cache_control',
       configs: 'configs',
@@ -230,6 +234,7 @@ module OctridevAnthropic
   class BetaMemoryTool20250818
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -312,7 +317,7 @@ module OctridevAnthropic
   module BetaMessagesUsageReportContextWindow
     V_0_200_K = '0-200k'
     V_200_K_1_M = '200k-1M'
-    VALUES = ['0-200k', '200k-1M'].freeze
+    VALUES = %w[0-200k 200k-1M].freeze
     def self.from_value(value)
       value
     end
@@ -323,8 +328,7 @@ module OctridevAnthropic
       user_id: 'user_id'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[user_id].freeze
 
     # @return [String] An external identifier for the user who is associated with
@@ -398,8 +402,8 @@ module OctridevAnthropic
     WORKSPACE_DEVELOPER = 'workspace_developer'
     WORKSPACE_RESTRICTED_DEVELOPER = 'workspace_restricted_developer'
     WORKSPACE_USER = 'workspace_user'
-    VALUES = [
-      'workspace_admin', 'workspace_developer', 'workspace_restricted_developer', 'workspace_user'
+    VALUES = %w[
+      workspace_admin workspace_developer workspace_restricted_developer workspace_user
     ].freeze
     def self.from_value(value)
       value
@@ -410,6 +414,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -455,6 +460,7 @@ module OctridevAnthropic
   class BetaOrgServiceScope
     include BetaSpendLimitScope
     include BetaSpendSummarySource
+
     FIELDS = {
       service: 'service',
       type: 'type'
@@ -501,6 +507,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -547,6 +554,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -592,6 +600,7 @@ module OctridevAnthropic
   class BetaPlainTextSource
     include BetaResponseDocumentBlockSource
     include BetaRequestDocumentBlockSource
+
     FIELDS = {
       data: 'data',
       media_type: 'media_type',
@@ -656,6 +665,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'

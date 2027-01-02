@@ -14,6 +14,7 @@ module OctridevAnthropic
   class BetaResponseFallbackBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       from: 'from',
       to: 'to',

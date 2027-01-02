@@ -15,8 +15,7 @@ module OctridevAnthropic
       content: 'content'
     }.freeze
     REQUIRED_FIELDS = %i[path content].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[content].freeze
 
     # @return [String] Hierarchical path for the new memory, e.g.
@@ -51,6 +50,7 @@ module OctridevAnthropic
   # Response payload for List memories.
   class BetaManagedAgentsListMemoriesResult
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -102,6 +102,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -122,6 +123,7 @@ module OctridevAnthropic
   # interleaves with `memory` items in path order.
   class BetaManagedAgentsMemoryPrefix
     include BetaManagedAgentsMemoryListItem
+
     FIELDS = {
       type: 'type',
       path: 'path'

@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class CanceledResult
     include MessageBatchIndividualResponseResult
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -49,6 +50,7 @@ module OctridevAnthropic
 
   class ErroredResult
     include MessageBatchIndividualResponseResult
+
     FIELDS = {
       error: 'error',
       type: 'type'
@@ -96,6 +98,7 @@ module OctridevAnthropic
 
   class ExpiredResult
     include MessageBatchIndividualResponseResult
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -190,6 +193,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -205,6 +209,7 @@ module OctridevAnthropic
 
   class SucceededResult
     include MessageBatchIndividualResponseResult
+
     FIELDS = {
       message: 'message',
       type: 'type'

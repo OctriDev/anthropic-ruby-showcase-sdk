@@ -17,6 +17,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -43,6 +44,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -59,6 +61,7 @@ module OctridevAnthropic
   # Paginated list of events for a `session`.
   class BetaManagedAgentsListSessionEvents
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -103,6 +106,7 @@ module OctridevAnthropic
   # Paginated list of events for a single thread within a `session`.
   class BetaManagedAgentsListSessionThreadEvents
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -254,6 +258,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -270,6 +275,7 @@ module OctridevAnthropic
   # Parameters for providing the result of a custom tool execution.
   class BetaManagedAgentsUserCustomToolResultEventParams
     include BetaManagedAgentsEventParams
+
     FIELDS = {
       type: 'type',
       custom_tool_use_id: 'custom_tool_use_id',
@@ -334,6 +340,7 @@ module OctridevAnthropic
   # Parameters for sending an interrupt to pause the agent.
   class BetaManagedAgentsUserInterruptEventParams
     include BetaManagedAgentsEventParams
+
     FIELDS = {
       type: 'type',
       session_thread_id: 'session_thread_id'
@@ -388,6 +395,7 @@ module OctridevAnthropic
   # Parameters for confirming or denying a tool execution request.
   class BetaManagedAgentsUserToolConfirmationEventParams
     include BetaManagedAgentsEventParams
+
     FIELDS = {
       type: 'type',
       tool_use_id: 'tool_use_id',
@@ -455,6 +463,7 @@ module OctridevAnthropic
   # by the client rather than the server.
   class BetaManagedAgentsUserToolResultEventParams
     include BetaManagedAgentsEventParams
+
     FIELDS = {
       type: 'type',
       tool_use_id: 'tool_use_id',

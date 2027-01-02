@@ -69,7 +69,7 @@ module OctridevAnthropic
     SKILLS = 'skills'
     TOKEN_COUNT = 'token_count'
     WEB_SEARCH = 'web_search'
-    VALUES = ['batch', 'files', 'model_group', 'skills', 'token_count', 'web_search'].freeze
+    VALUES = %w[batch files model_group skills token_count web_search].freeze
     def self.from_value(value)
       value
     end
@@ -87,6 +87,7 @@ module OctridevAnthropic
 
   class BetaRateLimitListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -135,8 +136,7 @@ module OctridevAnthropic
       value: 'value'
     }.freeze
     REQUIRED_FIELDS = %i[type value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [String] The limiter type (for example, `requests_per_minute` or
@@ -231,7 +231,7 @@ module OctridevAnthropic
     SKILLS = 'skills'
     TOKEN_COUNT = 'token_count'
     WEB_SEARCH = 'web_search'
-    VALUES = ['batch', 'files', 'model_group', 'skills', 'token_count', 'web_search'].freeze
+    VALUES = %w[batch files model_group skills token_count web_search].freeze
     def self.from_value(value)
       value
     end
@@ -249,6 +249,7 @@ module OctridevAnthropic
 
   class BetaWorkspaceRateLimitListResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -298,8 +299,7 @@ module OctridevAnthropic
       value: 'value'
     }.freeze
     REQUIRED_FIELDS = %i[org_limit type value].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[org_limit].freeze
 
     # @return [Integer] The organization-level value for the same limiter type,

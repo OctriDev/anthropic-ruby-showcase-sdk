@@ -12,8 +12,7 @@ module OctridevAnthropic
           expires_in_seconds: 'expires_in_seconds'
         }.freeze
         REQUIRED_FIELDS = %i[file].freeze
-        DECODERS = {
-        }.freeze
+        DECODERS = {}.freeze
         NULLABLE_FIELDS = [].freeze
 
         # @return [String] The file to upload. Only the final path component of the
@@ -68,7 +67,7 @@ module OctridevAnthropic
         request_options: nil
       )
         Validation.if_given(expires_in_seconds) do
-          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 3600, max: 7776000)
+          Validation.validate_range('expires_in_seconds', expires_in_seconds, min: 3600, max: 7_776_000)
         end
 
         SdkClient.request(
@@ -216,9 +215,11 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             items.each { |item| y << item }
             next_cursor = SdkClient.page_value(page, :next_page)
             break if next_cursor.nil?
+
             cursor = next_cursor
           end
         end
@@ -245,10 +246,12 @@ module OctridevAnthropic
             )
             items = SdkClient.page_value(page, :data) || []
             break if items.empty?
+
             next_cursor = SdkClient.page_value(page, :next_page)
             has_more = !next_cursor.nil?
             y << ListFilesPage.new(data: page, items: items, has_more: has_more)
             break unless has_more
+
             cursor = next_cursor
           end
         end

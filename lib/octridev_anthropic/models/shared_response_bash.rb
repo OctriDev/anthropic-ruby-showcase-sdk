@@ -53,6 +53,7 @@ module OctridevAnthropic
 
   class ResponseBashCodeExecutionResultBlock
     include ResponseBashCodeExecutionToolResultBlockContent
+
     FIELDS = {
       content: 'content',
       return_code: 'return_code',
@@ -108,6 +109,7 @@ module OctridevAnthropic
   class ResponseBashCodeExecutionToolResultBlock
     include ContentBlock
     include ContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       tool_use_id: 'tool_use_id',
@@ -166,6 +168,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -181,6 +184,7 @@ module OctridevAnthropic
 
   class ResponseBashCodeExecutionToolResultError
     include ResponseBashCodeExecutionToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       type: 'type'

@@ -12,6 +12,7 @@ module OctridevAnthropic
   # never sees the raw fields.
   class RequestBrowserStateBlock
     include RequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       state_changes: 'state_changes',
@@ -91,6 +92,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

@@ -7,6 +7,7 @@ module OctridevAnthropic
   # `cloud` environment configuration.
   class BetaCloudConfig
     include BetaEnvironmentConfig
+
     FIELDS = {
       networking: 'networking',
       packages: 'packages',
@@ -64,6 +65,7 @@ module OctridevAnthropic
   module BetaCloudConfigNetworking
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'limited' => BetaLimitedNetwork, 'unrestricted' => BetaUnrestrictedNetwork }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -83,6 +85,7 @@ module OctridevAnthropic
   class BetaCloudConfigParams
     include BetaPublicEnvironmentCreateRequestConfig
     include BetaPublicEnvironmentUpdateRequestConfig
+
     FIELDS = {
       networking: 'networking',
       packages: 'packages',
@@ -144,6 +147,7 @@ module OctridevAnthropic
   module BetaCloudConfigParamsNetworking
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'limited' => BetaLimitedNetworkParams, 'unrestricted' => BetaUnrestrictedNetwork }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

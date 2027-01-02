@@ -48,7 +48,7 @@ module OctridevAnthropic
   module SkillParamsType
     ANTHROPIC = 'anthropic'
     CUSTOM = 'custom'
-    VALUES = ['anthropic', 'custom'].freeze
+    VALUES = %w[anthropic custom].freeze
     def self.from_value(value)
       value
     end
@@ -62,9 +62,9 @@ module OctridevAnthropic
     PAUSE_TURN = 'pause_turn'
     REFUSAL = 'refusal'
     MODEL_CONTEXT_WINDOW_EXCEEDED = 'model_context_window_exceeded'
-    VALUES = [
-      'end_turn', 'max_tokens', 'stop_sequence', 'tool_use', 'pause_turn', 'refusal',
-      'model_context_window_exceeded'
+    VALUES = %w[
+      end_turn max_tokens stop_sequence tool_use pause_turn refusal
+      model_context_window_exceeded
     ].freeze
     def self.from_value(value)
       value
@@ -73,6 +73,7 @@ module OctridevAnthropic
 
   class URLImageSource
     include RequestImageBlockSource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -117,6 +118,7 @@ module OctridevAnthropic
 
   class URLPDFSource
     include RequestDocumentBlockSource
+
     FIELDS = {
       type: 'type',
       url: 'url'
@@ -163,7 +165,7 @@ module OctridevAnthropic
     STANDARD = 'standard'
     PRIORITY = 'priority'
     BATCH = 'batch'
-    VALUES = ['standard', 'priority', 'batch'].freeze
+    VALUES = %w[standard priority batch].freeze
     def self.from_value(value)
       value
     end

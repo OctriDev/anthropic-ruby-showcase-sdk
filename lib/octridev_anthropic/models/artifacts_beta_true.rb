@@ -27,8 +27,7 @@ module OctridevAnthropic
       artifact_type artifacts_created_count distinct_user_count is_shared
       published_artifacts_created_count
     ].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[product rbac_group_id rbac_group_name user_id].freeze
 
     # @return [String] Canonical artifact MIME type (e.g. `text/markdown`,
@@ -95,6 +94,7 @@ module OctridevAnthropic
   # list endpoints.
   class BetaAnalyticsArtifactsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -139,7 +139,7 @@ module OctridevAnthropic
     PRODUCT = 'product'
     RBAC_GROUP_ID = 'rbac_group_id'
     USER_ID = 'user_id'
-    VALUES = ['product', 'rbac_group_id', 'user_id'].freeze
+    VALUES = %w[product rbac_group_id user_id].freeze
     def self.from_value(value)
       value
     end

@@ -17,6 +17,7 @@ module OctridevAnthropic
   class BetaTool
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       type: 'type',
       description: 'description',
@@ -101,6 +102,7 @@ module OctridevAnthropic
   class BetaToolChangeMCPToolReference
     include BetaRequestToolAdditionBlockTool
     include BetaRequestToolRemovalBlockTool
+
     FIELDS = {
       name: 'name',
       server_name: 'server_name',
@@ -152,6 +154,7 @@ module OctridevAnthropic
   class BetaToolChangeMCPToolsetReference
     include BetaRequestToolAdditionBlockTool
     include BetaRequestToolRemovalBlockTool
+
     FIELDS = {
       server_name: 'server_name',
       type: 'type'
@@ -205,6 +208,7 @@ module OctridevAnthropic
   class BetaToolChangeToolReference
     include BetaRequestToolAdditionBlockTool
     include BetaRequestToolRemovalBlockTool
+
     FIELDS = {
       name: 'name',
       type: 'type'
@@ -261,6 +265,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -277,6 +282,7 @@ module OctridevAnthropic
   # The model will use any available tools.
   class BetaToolChoiceAny
     include BetaToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       type: 'type'
@@ -325,6 +331,7 @@ module OctridevAnthropic
   # The model will automatically decide whether to use tools.
   class BetaToolChoiceAuto
     include BetaToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       type: 'type'
@@ -373,6 +380,7 @@ module OctridevAnthropic
   # The model will not be allowed to use tools.
   class BetaToolChoiceNone
     include BetaToolChoice
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -417,6 +425,7 @@ module OctridevAnthropic
   # The model will use the specified tool with `tool_choice.name`.
   class BetaToolChoiceTool
     include BetaToolChoice
+
     FIELDS = {
       disable_parallel_tool_use: 'disable_parallel_tool_use',
       name: 'name',
@@ -468,6 +477,7 @@ module OctridevAnthropic
   class BetaToolSearchToolBM2520251119
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -543,7 +553,7 @@ module OctridevAnthropic
   module BetaToolSearchToolBM2520251119Type
     TOOL_SEARCH_TOOL_BM25_20251119 = 'tool_search_tool_bm25_20251119'
     TOOL_SEARCH_TOOL_BM25 = 'tool_search_tool_bm25'
-    VALUES = ['tool_search_tool_bm25_20251119', 'tool_search_tool_bm25'].freeze
+    VALUES = %w[tool_search_tool_bm25_20251119 tool_search_tool_bm25].freeze
     def self.from_value(value)
       value
     end
@@ -552,6 +562,7 @@ module OctridevAnthropic
   class BetaToolSearchToolRegex20251119
     include BetaCountMessageTokensParamsToolsItem
     include BetaCreateMessageParamsToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',
@@ -627,7 +638,7 @@ module OctridevAnthropic
   module BetaToolSearchToolRegex20251119Type
     TOOL_SEARCH_TOOL_REGEX_20251119 = 'tool_search_tool_regex_20251119'
     TOOL_SEARCH_TOOL_REGEX = 'tool_search_tool_regex'
-    VALUES = ['tool_search_tool_regex_20251119', 'tool_search_tool_regex'].freeze
+    VALUES = %w[tool_search_tool_regex_20251119 tool_search_tool_regex].freeze
     def self.from_value(value)
       value
     end
@@ -638,8 +649,8 @@ module OctridevAnthropic
     UNAVAILABLE = 'unavailable'
     TOO_MANY_REQUESTS = 'too_many_requests'
     EXECUTION_TIME_EXCEEDED = 'execution_time_exceeded'
-    VALUES = [
-      'invalid_tool_input', 'unavailable', 'too_many_requests', 'execution_time_exceeded'
+    VALUES = %w[
+      invalid_tool_input unavailable too_many_requests execution_time_exceeded
     ].freeze
     def self.from_value(value)
       value

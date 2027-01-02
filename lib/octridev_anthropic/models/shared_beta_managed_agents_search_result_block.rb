@@ -7,6 +7,7 @@ module OctridevAnthropic
   # A block containing a web search result.
   class BetaManagedAgentsSearchResultBlock
     include BetaManagedAgentsToolResultContentBlock
+
     FIELDS = {
       type: 'type',
       source: 'source',
@@ -78,8 +79,7 @@ module OctridevAnthropic
       enabled: 'enabled'
     }.freeze
     REQUIRED_FIELDS = %i[enabled].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether citations are enabled for this search result.
@@ -151,6 +151,7 @@ module OctridevAnthropic
   # cannot mount them.
   class BetaManagedAgentsSelfHostedResourcesUnsupportedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -200,6 +201,7 @@ module OctridevAnthropic
   # cannot mount them.
   class BetaManagedAgentsSelfHostedResourcesUnsupportedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -255,8 +257,7 @@ module OctridevAnthropic
       web_fetch_requests: 'web_fetch_requests'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Number of server-executed web search requests.
@@ -286,6 +287,7 @@ module OctridevAnthropic
   # account, for example via Workload Identity Federation.
   class BetaManagedAgentsServiceAccountActor
     include BetaManagedAgentsActor
+
     FIELDS = {
       type: 'type',
       service_account_id: 'service_account_id'
@@ -457,6 +459,7 @@ module OctridevAnthropic
   # mounted filesystem at `/mnt/memory/`.
   class BetaManagedAgentsSessionActor
     include BetaManagedAgentsActor
+
     FIELDS = {
       type: 'type',
       session_id: 'session_id'
@@ -587,6 +590,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSessionBudgetReached
     include BetaManagedAgentsSessionStatusIdleEventStopReason
     include BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -636,6 +640,7 @@ module OctridevAnthropic
   # error.
   class BetaManagedAgentsSessionCreationRejectedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'

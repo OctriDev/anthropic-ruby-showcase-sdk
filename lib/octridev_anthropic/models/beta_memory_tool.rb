@@ -16,6 +16,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['command']]&.call
       return type.from_hash(hash) if type
 
@@ -31,6 +32,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818CreateCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       path: 'path',
@@ -85,6 +87,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818DeleteCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       path: 'path'
@@ -136,6 +139,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818InsertCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       path: 'path',
@@ -193,6 +197,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818RenameCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       old_path: 'old_path',
@@ -247,6 +252,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818StrReplaceCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       path: 'path',
@@ -305,6 +311,7 @@ module OctridevAnthropic
 
   class BetaMemoryTool20250818ViewCommand
     include BetaMemoryTool20250818Command
+
     FIELDS = {
       command: 'command',
       path: 'path',

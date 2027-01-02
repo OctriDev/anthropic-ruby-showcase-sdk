@@ -7,6 +7,7 @@ module OctridevAnthropic
   class BetaRequestSearchResultBlock
     include BetaInputContentBlock
     include BetaRequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       citations: 'citations',
@@ -72,6 +73,7 @@ module OctridevAnthropic
 
   class BetaRequestSearchResultLocationCitation
     include BetaRequestTextBlockCitationsItem
+
     FIELDS = {
       cited_text: 'cited_text',
       end_block_index: 'end_block_index',

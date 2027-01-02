@@ -13,6 +13,7 @@ module OctridevAnthropic
   class BetaManagedAgentsEventDeltaEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       event_id: 'event_id',
@@ -74,6 +75,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsEventDeltaEventContentDelta
     include BetaManagedAgentsEventDeltaEventDelta
+
     FIELDS = {
       type: 'type',
       index: 'index',
@@ -135,6 +137,7 @@ module OctridevAnthropic
   module BetaManagedAgentsEventDeltaEventDelta
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'content_delta' => BetaManagedAgentsEventDeltaEventContentDelta }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -167,6 +170,7 @@ module OctridevAnthropic
   class BetaManagedAgentsEventStartEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       event: 'event'
@@ -224,6 +228,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsEventStartEventAgentMessagePreview
     include BetaManagedAgentsEventStartEventEvent
+
     FIELDS = {
       type: 'type',
       id: 'id'
@@ -275,6 +280,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsEventStartEventAgentThinkingPreview
     include BetaManagedAgentsEventStartEventEvent
+
     FIELDS = {
       type: 'type',
       id: 'id'
@@ -332,6 +338,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -388,6 +395,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -444,6 +452,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

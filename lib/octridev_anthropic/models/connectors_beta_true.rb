@@ -158,8 +158,7 @@ module OctridevAnthropic
       distinct_conversation_connector_used_count: 'distinct_conversation_connector_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_conversation_connector_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_conversation_connector_used_count].freeze
 
     # @return [Integer] Number of distinct conversations in which the connector
@@ -191,8 +190,7 @@ module OctridevAnthropic
       distinct_session_connector_used_count: 'distinct_session_connector_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_connector_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_connector_used_count].freeze
 
     # @return [Integer] Number of distinct Claude Code sessions in which the
@@ -224,8 +222,7 @@ module OctridevAnthropic
       distinct_session_connector_used_count: 'distinct_session_connector_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_connector_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_connector_used_count].freeze
 
     # @return [Integer] Number of distinct Cowork sessions in which the connector
@@ -315,8 +312,7 @@ module OctridevAnthropic
       distinct_session_connector_used_count: 'distinct_session_connector_used_count'
     }.freeze
     REQUIRED_FIELDS = %i[distinct_session_connector_used_count].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = %i[distinct_session_connector_used_count].freeze
 
     # @return [Integer] Number of distinct Office Agent sessions in which the
@@ -345,6 +341,7 @@ module OctridevAnthropic
   # Response for GET /v1/organizations/analytics/connectors.
   class BetaAnalyticsConnectorsResponse
     include ::Enumerable
+
     FIELDS = {
       data: 'data',
       next_page: 'next_page'
@@ -388,7 +385,7 @@ module OctridevAnthropic
     PRODUCT = 'product'
     RBAC_GROUP_ID = 'rbac_group_id'
     USER_ID = 'user_id'
-    VALUES = ['product', 'rbac_group_id', 'user_id'].freeze
+    VALUES = %w[product rbac_group_id user_id].freeze
     def self.from_value(value)
       value
     end

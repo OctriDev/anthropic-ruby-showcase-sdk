@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaAzureExternalKeyConfig
     include BetaExternalKeyProviderConfig
+
     FIELDS = {
       client_id: 'client_id',
       key_name: 'key_name',
@@ -70,6 +71,7 @@ module OctridevAnthropic
   class BetaAzureExternalKeyConfigParams
     include BetaExternalKeyCreateParamsProviderConfig
     include BetaExternalKeyUpdateParamsProviderConfig
+
     FIELDS = {
       client_id: 'client_id',
       key_name: 'key_name',

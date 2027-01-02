@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Configuration for the edit tool.
   class BetaManagedAgentsEditToolConfig
     include BetaManagedAgentsAgentToolConfigUnion
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -81,6 +82,7 @@ module OctridevAnthropic
   # Configuration override for the edit tool.
   class BetaManagedAgentsEditToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',
@@ -169,6 +171,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -185,6 +188,7 @@ module OctridevAnthropic
   # High effort. Favors reasoning depth.
   class BetaManagedAgentsEffortHigh
     include BetaManagedAgentsEffort
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -236,7 +240,7 @@ module OctridevAnthropic
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end
@@ -245,6 +249,7 @@ module OctridevAnthropic
   # Low effort. Favors latency over reasoning depth.
   class BetaManagedAgentsEffortLow
     include BetaManagedAgentsEffort
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -293,6 +298,7 @@ module OctridevAnthropic
   # Maximum effort. Favors reasoning depth over latency.
   class BetaManagedAgentsEffortMax
     include BetaManagedAgentsEffort
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -341,6 +347,7 @@ module OctridevAnthropic
   # Medium effort. Balances latency and reasoning depth.
   class BetaManagedAgentsEffortMedium
     include BetaManagedAgentsEffort
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -389,13 +396,15 @@ module OctridevAnthropic
   module BetaManagedAgentsEffortParams
     def self.from_hash(hash)
       return BetaManagedAgentsEffortLevel.from_value(hash) if hash.is_a?(::String)
-      return BetaManagedAgentsEffort.from_hash(hash)
+
+      BetaManagedAgentsEffort.from_hash(hash)
     end
   end
 
   # Extra-high effort. Not all models accept this level.
   class BetaManagedAgentsEffortXhigh
     include BetaManagedAgentsEffort
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -444,6 +453,7 @@ module OctridevAnthropic
   # The deployment's environment was archived.
   class BetaManagedAgentsEnvironmentArchivedDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -492,6 +502,7 @@ module OctridevAnthropic
   # The deployment's environment was archived.
   class BetaManagedAgentsEnvironmentArchivedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -543,6 +554,7 @@ module OctridevAnthropic
   # The deployment's environment no longer exists.
   class BetaManagedAgentsEnvironmentNotFoundDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -591,6 +603,7 @@ module OctridevAnthropic
   # The deployment's environment no longer exists.
   class BetaManagedAgentsEnvironmentNotFoundRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -642,6 +655,7 @@ module OctridevAnthropic
   # Environment variable credential details. The secret value is never returned.
   class BetaManagedAgentsEnvironmentVariableAuthResponse
     include BetaManagedAgentsCredentialAuth
+
     FIELDS = {
       type: 'type',
       secret_name: 'secret_name',
@@ -722,6 +736,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 

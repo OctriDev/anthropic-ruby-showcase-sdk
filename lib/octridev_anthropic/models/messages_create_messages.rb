@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class CitationsDelta
     include ContentBlockDeltaEventDelta
+
     FIELDS = {
       citation: 'citation',
       type: 'type'
@@ -62,6 +63,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -77,6 +79,7 @@ module OctridevAnthropic
 
   class ContentBlockDeltaEvent
     include MessageStreamEvent
+
     FIELDS = {
       delta: 'delta',
       index: 'index',
@@ -134,6 +137,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -149,6 +153,7 @@ module OctridevAnthropic
 
   class ContentBlockStartEvent
     include MessageStreamEvent
+
     FIELDS = {
       content_block: 'content_block',
       index: 'index',
@@ -213,6 +218,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -228,6 +234,7 @@ module OctridevAnthropic
 
   class ContentBlockStopEvent
     include MessageStreamEvent
+
     FIELDS = {
       index: 'index',
       type: 'type'
@@ -272,6 +279,7 @@ module OctridevAnthropic
 
   class InputJsonContentBlockDelta
     include ContentBlockDeltaEventDelta
+
     FIELDS = {
       partial_json: 'partial_json',
       type: 'type'
@@ -368,6 +376,7 @@ module OctridevAnthropic
 
   class MessageDeltaEvent
     include MessageStreamEvent
+
     FIELDS = {
       delta: 'delta',
       type: 'type',
@@ -489,6 +498,7 @@ module OctridevAnthropic
 
   class MessageStartEvent
     include MessageStreamEvent
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -536,6 +546,7 @@ module OctridevAnthropic
 
   class MessageStopEvent
     include MessageStreamEvent
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -589,6 +600,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -604,6 +616,7 @@ module OctridevAnthropic
 
   class SignatureContentBlockDelta
     include ContentBlockDeltaEventDelta
+
     FIELDS = {
       signature: 'signature',
       type: 'type'
@@ -657,6 +670,7 @@ module OctridevAnthropic
 
   class TextContentBlockDelta
     include ContentBlockDeltaEventDelta
+
     FIELDS = {
       text: 'text',
       type: 'type'

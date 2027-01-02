@@ -7,6 +7,7 @@ module OctridevAnthropic
   # Configuration override for the write tool.
   class BetaManagedAgentsWriteToolConfigParams
     include BetaManagedAgentsAgentToolConfigUnionParams
+
     FIELDS = {
       type: 'type',
       name: 'name',

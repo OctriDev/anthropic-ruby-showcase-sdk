@@ -10,9 +10,9 @@ module OctridevAnthropic
     TOO_MANY_REQUESTS = 'too_many_requests'
     EXECUTION_TIME_EXCEEDED = 'execution_time_exceeded'
     OUTPUT_FILE_TOO_LARGE = 'output_file_too_large'
-    VALUES = [
-      'invalid_tool_input', 'unavailable', 'too_many_requests', 'execution_time_exceeded',
-      'output_file_too_large'
+    VALUES = %w[
+      invalid_tool_input unavailable too_many_requests execution_time_exceeded
+      output_file_too_large
     ].freeze
     def self.from_value(value)
       value
@@ -23,6 +23,7 @@ module OctridevAnthropic
     include CountMessageTokensParamsToolsItem
     include CreateMessageParamsToolsItem
     include CreateMessageParamsWithoutStreamToolsItem
+
     FIELDS = {
       allowed_callers: 'allowed_callers',
       cache_control: 'cache_control',

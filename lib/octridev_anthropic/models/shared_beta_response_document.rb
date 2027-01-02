@@ -67,6 +67,7 @@ module OctridevAnthropic
   module BetaResponseDocumentBlockSource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'base64' => BetaBase64PDFSource, 'text' => BetaPlainTextSource }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type

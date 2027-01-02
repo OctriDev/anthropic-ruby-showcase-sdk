@@ -50,6 +50,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -94,6 +95,7 @@ module OctridevAnthropic
 
   class BetaAttachedAttachment
     include BetaExternalKeyAttachment
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -139,6 +141,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -189,6 +192,7 @@ module OctridevAnthropic
     include BetaExternalKeyProviderConfig
     include BetaExternalKeyCreateParamsProviderConfig
     include BetaExternalKeyUpdateParamsProviderConfig
+
     FIELDS = {
       kms_arn: 'kms_arn',
       region: 'region',
@@ -252,6 +256,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'
@@ -300,8 +305,7 @@ module OctridevAnthropic
       supported: 'supported'
     }.freeze
     REQUIRED_FIELDS = %i[supported].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Boolean] Whether this capability is supported by the model.
@@ -329,6 +333,7 @@ module OctridevAnthropic
   # threshold.
   class BetaCompact20260112
     include BetaContextManagementConfigEditsItem
+
     FIELDS = {
       instructions: 'instructions',
       pause_after_compaction: 'pause_after_compaction',
@@ -388,6 +393,7 @@ module OctridevAnthropic
   # Token usage for a compaction iteration.
   class BetaCompactionIterationUsage
     include BetaUsageIterationsItem
+
     FIELDS = {
       cache_creation: 'cache_creation',
       cache_creation_input_tokens: 'cache_creation_input_tokens',
@@ -509,7 +515,7 @@ module OctridevAnthropic
   module BetaCreatedByType
     SERVICE_ACCOUNT = 'service_account'
     USER = 'user'
-    VALUES = ['service_account', 'user'].freeze
+    VALUES = %w[service_account user].freeze
     def self.from_value(value)
       value
     end
@@ -530,8 +536,7 @@ module OctridevAnthropic
       workspace_geo: 'workspace_geo'
     }.freeze
     REQUIRED_FIELDS = %i[allowed_inference_geos default_inference_geo workspace_geo].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Object] Permitted inference geo values. 'unrestricted' means all
@@ -586,6 +591,7 @@ module OctridevAnthropic
     include BetaRequestServerToolUseBlockCaller
     include BetaRequestWebSearchToolResultBlockCaller
     include BetaRequestWebFetchToolResultBlockCaller
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -631,6 +637,7 @@ module OctridevAnthropic
     include BetaManagedAgentsError
     include BetaDreamingError
     include BetaErrorResponseError
+
     FIELDS = {
       message: 'message',
       type: 'type'

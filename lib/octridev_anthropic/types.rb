@@ -7,390 +7,583 @@
 module OctridevAnthropic
   module BetaApiKeyPrincipal
   end
+
   module BetaApiKeyScope
   end
+
   module BetaApproveSpendLimitIncreaseRequestResponseResolvedBy
   end
+
   module BetaCitationsDeltaCitation
   end
+
   module BetaClaudeCodeUsageReportItemActor
   end
+
   module BetaClearToolUses20250919Trigger
   end
+
   module BetaCloudConfigNetworking
   end
+
   module BetaCloudConfigParamsNetworking
   end
+
   module BetaComplianceSettingsState
   end
+
   module BetaComplianceSettingsUpdateParamsState
   end
+
   module BetaContentBlock
   end
+
   module BetaContentBlockDeltaEventDelta
   end
+
   module BetaContentBlockSourceContentItem
   end
+
   module BetaContentBlockStartEventContentBlock
   end
+
   module BetaContextManagementConfigEditsItem
   end
+
   module BetaCountMessageTokensParamsToolsItem
   end
+
   module BetaCreateMessageParamsToolsItem
   end
+
   module BetaDiagnosticsCacheMissReason
   end
+
   module BetaDreamingError
   end
+
   module BetaDreamInput
   end
+
   module BetaDreamModelParams
   end
+
   module BetaDreamOutput
   end
+
   module BetaEnvironmentConfig
   end
+
   module BetaErrorResponseError
   end
+
   module BetaExternalKeyAttachment
   end
+
   module BetaExternalKeyCreateParamsProviderConfig
   end
+
   module BetaExternalKeyProviderConfig
   end
+
   module BetaExternalKeyUpdateParamsProviderConfig
   end
+
   module BetaFallbackConfigV2Thinking
   end
+
   module BetaFallbackCreditUsageStatus
   end
+
   module BetaFederationIssuerCreateParamsJwks
   end
+
   module BetaFederationIssuerJwks
   end
+
   module BetaFederationIssuerUpdateParamsJwks
   end
+
   module BetaInputContentBlock
   end
+
   module BetaManagedAgentsActor
   end
+
   module BetaManagedAgentsAddSessionResource
   end
+
   module BetaManagedAgentsAddSessionResourceParams
   end
+
   module BetaManagedAgentsAgentMessageContentBlock
   end
+
   module BetaManagedAgentsAgentTool
   end
+
   module BetaManagedAgentsAgentToolConfigUnion
   end
+
   module BetaManagedAgentsAgentToolConfigUnionParams
   end
+
   module BetaManagedAgentsAgentToolParams
   end
+
   module BetaManagedAgentsAgentUnionParams
   end
+
   module BetaManagedAgentsArchiveMemoryStoreResponse
   end
+
   module BetaManagedAgentsBudget
   end
+
   module BetaManagedAgentsCreateMemoryStoreResponse
   end
+
   module BetaManagedAgentsCreateSessionAgentUnionParams
   end
+
   module BetaManagedAgentsCredentialAuth
   end
+
   module BetaManagedAgentsCredentialCreateAuth
   end
+
   module BetaManagedAgentsCredentialNetworkingParams
   end
+
   module BetaManagedAgentsCredentialNetworkingResponse
   end
+
   module BetaManagedAgentsCredentialUpdateAuth
   end
+
   module BetaManagedAgentsDeleteMemoryStoreResponse
   end
+
   module BetaManagedAgentsDeploymentInitialEvent
   end
+
   module BetaManagedAgentsDeploymentInitialEventParams
   end
+
   module BetaManagedAgentsDeploymentPausedReason
   end
+
   module BetaManagedAgentsDeploymentPausedReasonError
   end
+
   module BetaManagedAgentsDocumentSource
   end
+
   module BetaManagedAgentsEffort
   end
+
   module BetaManagedAgentsEffortParams
   end
+
   module BetaManagedAgentsError
   end
+
   module BetaManagedAgentsEventDeltaEventDelta
   end
+
   module BetaManagedAgentsEventParams
   end
+
   module BetaManagedAgentsEventStartEventEvent
   end
+
   module BetaManagedAgentsGetMemoryStoreResponse
   end
+
   module BetaManagedAgentsGetSessionResource
   end
+
   module BetaManagedAgentsImageSource
   end
+
   module BetaManagedAgentsInputEvent
   end
+
   module BetaManagedAgentsMcpOauthRefreshParamsTokenEndpointAuth
   end
+
   module BetaManagedAgentsMcpOauthRefreshResponseTokenEndpointAuth
   end
+
   module BetaManagedAgentsMcpOauthRefreshUpdateParamsTokenEndpointAuth
   end
+
   module BetaManagedAgentsMCPServer
   end
+
   module BetaManagedAgentsMCPServerParams
   end
+
   module BetaManagedAgentsMemoryListItem
   end
+
   module BetaManagedAgentsModel
   end
+
   module BetaManagedAgentsModelParams
   end
+
   module BetaManagedAgentsMultiagent
   end
+
   module BetaManagedAgentsMultiagentParams
   end
+
   module BetaManagedAgentsMultiagentRosterEntry
   end
+
   module BetaManagedAgentsMultiagentRosterEntryParams
   end
+
   module BetaManagedAgentsPermissionPolicy
   end
+
   module BetaManagedAgentsPrecondition
   end
+
   module BetaManagedAgentsRepositoryCheckout
   end
+
   module BetaManagedAgentsRetryStatus
   end
+
   module BetaManagedAgentsRubric
   end
+
   module BetaManagedAgentsRubricParams
   end
+
   module BetaManagedAgentsRunError
   end
+
   module BetaManagedAgentsSchedule
   end
+
   module BetaManagedAgentsScheduleParams
   end
+
   module BetaManagedAgentsSessionErrorEventError
   end
+
   module BetaManagedAgentsSessionEvent
   end
+
   module BetaManagedAgentsSessionInitialEventParams
   end
+
   module BetaManagedAgentsSessionMultiagent
   end
+
   module BetaManagedAgentsSessionResource
   end
+
   module BetaManagedAgentsSessionResourceConfig
   end
+
   module BetaManagedAgentsSessionResourceParams
   end
+
   module BetaManagedAgentsSessionRosterEntry
   end
+
   module BetaManagedAgentsSessionStatusIdleEventStopReason
   end
+
   module BetaManagedAgentsSessionThreadAgentEntry
   end
+
   module BetaManagedAgentsSessionThreadStatusIdleEventStopReason
   end
+
   module BetaManagedAgentsSkill
   end
+
   module BetaManagedAgentsSkillParams
   end
+
   module BetaManagedAgentsStreamSessionEvents
   end
+
   module BetaManagedAgentsStreamSessionThreadEvents
   end
+
   module BetaManagedAgentsSystemContentBlock
   end
+
   module BetaManagedAgentsToolResultContentBlock
   end
+
   module BetaManagedAgentsTriggerContext
   end
+
   module BetaManagedAgentsUpdateMemoryStoreResponse
   end
+
   module BetaManagedAgentsUpdateSessionResource
   end
+
   module BetaManagedAgentsUserContentBlock
   end
+
   module BetaMemoryTool20250818Command
   end
+
   module BetaMessageBatchIndividualResponseResult
   end
+
   module BetaMessageStreamEvent
   end
+
   module BetaOutputBehavior
   end
+
   module BetaPublicEnvironmentCreateRequestConfig
   end
+
   module BetaPublicEnvironmentUpdateRequestConfig
   end
+
   module BetaRbacRolePermissionResource
   end
+
   module BetaRequestAdvisorToolResultBlockContent
   end
+
   module BetaRequestBashCodeExecutionToolResultBlockContent
   end
+
   module BetaRequestBrowserStateBlockStateChangesItem
   end
+
   module BetaRequestCodeExecutionToolResultBlockContent
   end
+
   module BetaRequestDocumentBlockSource
   end
+
   module BetaRequestImageBlockSource
   end
+
   module BetaRequestServerToolUseBlockCaller
   end
+
   module BetaRequestTextBlockCitationsItem
   end
+
   module BetaRequestTextEditorCodeExecutionToolResultBlockContent
   end
+
   module BetaRequestToolAdditionBlockTool
   end
+
   module BetaRequestToolRemovalBlockTool
   end
+
   module BetaRequestToolResultBlockContentItem
   end
+
   module BetaRequestToolSearchToolResultBlockContent
   end
+
   module BetaRequestToolUseBlockCaller
   end
+
   module BetaRequestWebFetchToolResultBlockCaller
   end
+
   module BetaRequestWebFetchToolResultBlockContent
   end
+
   module BetaRequestWebSearchToolResultBlockCaller
   end
+
   module BetaResponseAdvisorToolResultBlockContent
   end
+
   module BetaResponseBashCodeExecutionToolResultBlockContent
   end
+
   module BetaResponseCodeExecutionToolResultBlockContent
   end
+
   module BetaResponseContextManagementAppliedEditsItem
   end
+
   module BetaResponseDocumentBlockSource
   end
+
   module BetaResponseServerToolUseBlockCaller
   end
+
   module BetaResponseTextBlockCitationsItem
   end
+
   module BetaResponseTextEditorCodeExecutionToolResultBlockContent
   end
+
   module BetaResponseToolSearchToolResultBlockContent
   end
+
   module BetaResponseToolUseBlockCaller
   end
+
   module BetaResponseWebFetchToolResultBlockCaller
   end
+
   module BetaResponseWebFetchToolResultBlockContent
   end
+
   module BetaResponseWebSearchToolResultBlockCaller
   end
+
   module BetaSpendLimitIncreaseRequestSchemaResolvedBy
   end
+
   module BetaSpendLimitScope
   end
+
   module BetaSpendSummarySource
   end
+
   module BetaThinkingConfigParam
   end
+
   module BetaToolChoice
   end
+
   module BetaUsageIterationsItem
   end
+
   module BetaWebhookEventData
   end
+
   module CitationsDeltaCitation
   end
+
   module ContentBlock
   end
+
   module ContentBlockDeltaEventDelta
   end
+
   module ContentBlockSourceContentItem
   end
+
   module ContentBlockStartEventContentBlock
   end
+
   module CountMessageTokensParamsToolsItem
   end
+
   module CreateMessageParamsToolsItem
   end
+
   module CreateMessageParamsWithoutStreamToolsItem
   end
+
   module ErrorResponseError
   end
+
   module InputContentBlock
   end
+
   module MessageBatchIndividualResponseResult
   end
+
   module MessageStreamEvent
   end
+
   module Model
   end
+
   module RequestBashCodeExecutionToolResultBlockContent
   end
+
   module RequestBrowserStateBlockStateChangesItem
   end
+
   module RequestCodeExecutionToolResultBlockContent
   end
+
   module RequestDocumentBlockSource
   end
+
   module RequestImageBlockSource
   end
+
   module RequestServerToolUseBlockCaller
   end
+
   module RequestTextBlockCitationsItem
   end
+
   module RequestTextEditorCodeExecutionToolResultBlockContent
   end
+
   module RequestToolResultBlockContentItem
   end
+
   module RequestToolSearchToolResultBlockContent
   end
+
   module RequestToolUseBlockCaller
   end
+
   module RequestWebFetchToolResultBlockCaller
   end
+
   module RequestWebFetchToolResultBlockContent
   end
+
   module RequestWebSearchToolResultBlockCaller
   end
+
   module ResponseBashCodeExecutionToolResultBlockContent
   end
+
   module ResponseCodeExecutionToolResultBlockContent
   end
+
   module ResponseDocumentBlockSource
   end
+
   module ResponseServerToolUseBlockCaller
   end
+
   module ResponseTextBlockCitationsItem
   end
+
   module ResponseTextEditorCodeExecutionToolResultBlockContent
   end
+
   module ResponseToolSearchToolResultBlockContent
   end
+
   module ResponseToolUseBlockCaller
   end
+
   module ResponseWebFetchToolResultBlockCaller
   end
+
   module ResponseWebFetchToolResultBlockContent
   end
+
   module ResponseWebSearchToolResultBlockCaller
   end
+
   module ThinkingConfigParam
   end
+
   module ToolChoice
   end
 end

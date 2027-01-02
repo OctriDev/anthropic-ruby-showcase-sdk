@@ -6,6 +6,7 @@
 module OctridevAnthropic
   class BetaResponseAdvisorRedactedResultBlock
     include BetaResponseAdvisorToolResultBlockContent
+
     FIELDS = {
       encrypted_content: 'encrypted_content',
       stop_reason: 'stop_reason',
@@ -61,6 +62,7 @@ module OctridevAnthropic
 
   class BetaResponseAdvisorResultBlock
     include BetaResponseAdvisorToolResultBlockContent
+
     FIELDS = {
       stop_reason: 'stop_reason',
       text: 'text',
@@ -116,6 +118,7 @@ module OctridevAnthropic
   class BetaResponseAdvisorToolResultBlock
     include BetaContentBlock
     include BetaContentBlockStartEventContentBlock
+
     FIELDS = {
       content: 'content',
       tool_use_id: 'tool_use_id',
@@ -175,6 +178,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -190,6 +194,7 @@ module OctridevAnthropic
 
   class BetaResponseAdvisorToolResultError
     include BetaResponseAdvisorToolResultBlockContent
+
     FIELDS = {
       error_code: 'error_code',
       type: 'type'

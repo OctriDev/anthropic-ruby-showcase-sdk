@@ -8,6 +8,7 @@ module OctridevAnthropic
   # tracked list cost reaches `max_list_cost`.
   class BetaManagedAgentsBudgetLimit
     include BetaManagedAgentsBudget
+
     FIELDS = {
       type: 'type',
       max_list_cost: 'max_list_cost'
@@ -68,8 +69,7 @@ module OctridevAnthropic
       ephemeral5m_input_tokens: 'ephemeral_5m_input_tokens'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Integer] Tokens used to create 1-hour ephemeral cache entries.
@@ -97,6 +97,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsCommitCheckout
     include BetaManagedAgentsRepositoryCheckout
+
     FIELDS = {
       type: 'type',
       sha: 'sha'
@@ -147,6 +148,7 @@ module OctridevAnthropic
 
   class BetaManagedAgentsConflictError
     include BetaManagedAgentsError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -282,6 +284,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -299,6 +302,7 @@ module OctridevAnthropic
   # includes a host the environment's network policy does not permit.
   class BetaManagedAgentsCredentialHostUnreachableError
     include BetaManagedAgentsSessionErrorEventError
+
     FIELDS = {
       type: 'type',
       message: 'message',
@@ -367,6 +371,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -388,6 +393,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -404,6 +410,7 @@ module OctridevAnthropic
   # 5-field POSIX cron schedule with computed runtime timestamps.
   class BetaManagedAgentsCronSchedule
     include BetaManagedAgentsSchedule
+
     FIELDS = {
       type: 'type',
       expression: 'expression',
@@ -482,6 +489,7 @@ module OctridevAnthropic
   # timezone.
   class BetaManagedAgentsCronScheduleParams
     include BetaManagedAgentsScheduleParams
+
     FIELDS = {
       type: 'type',
       expression: 'expression',
@@ -541,6 +549,7 @@ module OctridevAnthropic
   # A resolved user-created custom skill.
   class BetaManagedAgentsCustomSkill
     include BetaManagedAgentsSkill
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -591,6 +600,7 @@ module OctridevAnthropic
   # A user-created custom skill.
   class BetaManagedAgentsCustomSkillParams
     include BetaManagedAgentsSkillParams
+
     FIELDS = {
       type: 'type',
       skill_id: 'skill_id',
@@ -646,6 +656,7 @@ module OctridevAnthropic
   # A custom tool as returned in API responses.
   class BetaManagedAgentsCustomTool
     include BetaManagedAgentsAgentTool
+
     FIELDS = {
       type: 'type',
       name: 'name',

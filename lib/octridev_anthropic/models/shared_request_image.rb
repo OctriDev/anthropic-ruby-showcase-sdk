@@ -8,6 +8,7 @@ module OctridevAnthropic
     include InputContentBlock
     include ContentBlockSourceContentItem
     include RequestToolResultBlockContentItem
+
     FIELDS = {
       cache_control: 'cache_control',
       source: 'source',
@@ -74,6 +75,7 @@ module OctridevAnthropic
   module RequestImageBlockSource
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'base64' => Base64ImageSource, 'file' => FileImageSource, 'url' => URLImageSource }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -134,7 +136,7 @@ module OctridevAnthropic
   module RequestImageTransformationsOversizedImage
     DOWNSIZE = 'downsize'
     ERROR = 'error'
-    VALUES = ['downsize', 'error'].freeze
+    VALUES = %w[downsize error].freeze
     def self.from_value(value)
       value
     end

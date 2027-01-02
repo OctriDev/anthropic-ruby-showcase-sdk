@@ -74,7 +74,7 @@ module OctridevAnthropic
     HIGH = 'high'
     XHIGH = 'xhigh'
     MAX = 'max'
-    VALUES = ['low', 'medium', 'high', 'xhigh', 'max'].freeze
+    VALUES = %w[low medium high xhigh max].freeze
     def self.from_value(value)
       value
     end

@@ -10,6 +10,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -69,6 +70,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSessionEndTurn
     include BetaManagedAgentsSessionStatusIdleEventStopReason
     include BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -119,6 +121,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
@@ -191,6 +194,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -207,6 +211,7 @@ module OctridevAnthropic
   module BetaManagedAgentsSessionMultiagent
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       mapping = { 'coordinator' => BetaManagedAgentsSessionMultiagentCoordinator }
       type = mapping[hash['type']]
       return type.from_hash(hash) if type
@@ -225,6 +230,7 @@ module OctridevAnthropic
   # member.
   class BetaManagedAgentsSessionMultiagentCoordinator
     include BetaManagedAgentsSessionMultiagent
+
     FIELDS = {
       type: 'type',
       agents: 'agents'
@@ -281,6 +287,7 @@ module OctridevAnthropic
   # firing; subsequent runs may succeed.
   class BetaManagedAgentsSessionRateLimitedRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -335,6 +342,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSessionRequiresAction
     include BetaManagedAgentsSessionStatusIdleEventStopReason
     include BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+
     FIELDS = {
       type: 'type',
       event_ids: 'event_ids'
@@ -393,6 +401,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -415,6 +424,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -431,6 +441,7 @@ module OctridevAnthropic
   # A referenced resource no longer exists and its kind was not reported.
   class BetaManagedAgentsSessionResourceNotFoundDeploymentPausedReasonError
     include BetaManagedAgentsDeploymentPausedReasonError
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -479,6 +490,7 @@ module OctridevAnthropic
   # A referenced resource no longer exists and its kind was not reported.
   class BetaManagedAgentsSessionResourceNotFoundRunError
     include BetaManagedAgentsRunError
+
     FIELDS = {
       type: 'type',
       message: 'message'
@@ -536,6 +548,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -554,6 +567,7 @@ module OctridevAnthropic
   class BetaManagedAgentsSessionRetriesExhausted
     include BetaManagedAgentsSessionStatusIdleEventStopReason
     include BetaManagedAgentsSessionThreadStatusIdleEventStopReason
+
     FIELDS = {
       type: 'type'
     }.freeze
@@ -607,6 +621,7 @@ module OctridevAnthropic
 
     def self.from_hash(hash)
       return hash unless hash.is_a?(::Hash)
+
       type = DISCRIMINATOR_MAPPING[hash['type']]&.call
       return type.from_hash(hash) if type
 
@@ -627,8 +642,7 @@ module OctridevAnthropic
       active_seconds: 'active_seconds'
     }.freeze
     REQUIRED_FIELDS = [].freeze
-    DECODERS = {
-    }.freeze
+    DECODERS = {}.freeze
     NULLABLE_FIELDS = [].freeze
 
     # @return [Float] Elapsed time since session creation in seconds. For
@@ -661,7 +675,7 @@ module OctridevAnthropic
     RUNNING = 'running'
     IDLE = 'idle'
     TERMINATED = 'terminated'
-    VALUES = ['rescheduling', 'running', 'idle', 'terminated'].freeze
+    VALUES = %w[rescheduling running idle terminated].freeze
     def self.from_value(value)
       value
     end
@@ -672,6 +686,7 @@ module OctridevAnthropic
     include BetaManagedAgentsSessionEvent
     include BetaManagedAgentsStreamSessionEvents
     include BetaManagedAgentsStreamSessionThreadEvents
+
     FIELDS = {
       type: 'type',
       id: 'id',
